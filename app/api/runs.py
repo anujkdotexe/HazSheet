@@ -44,9 +44,9 @@ from sds_core.runtime.store.review_sync import stamp_file_ids
 from sds_core.runtime.store.state import StateStore
 from sds_core.runtime.trace import read_trace_events
 
-from .public import MINUTE_MESSAGE, PublicSettings, Quota, pages_over_limit
+from .public import MINUTE_MESSAGE, PublicSettings, Quota, hide_cost, pages_over_limit
 from .review import sync_run_review_records, validate_safe_id
-from .samples import SampleModel, sample_for_batch
+from .samples import SampleModel, load_samples, sample_for_batch
 from .settings import AppSettings
 from .store import AppStore, RunConflictError
 from .uploads import batch_file_path, batch_list_path, sanitise_display_filename
@@ -86,6 +86,11 @@ class RunValidationError(Exception):
         self.detail = detail
 
 
+SPEND_CAP_MESSAGE = (
+    "This demo has reached its monthly limit. You can try a sample or run with your own Gemini key."
+)
+
+
 def default_model_factory() -> ModelClient:
     """Create the default hosted model client from environment / .env."""
     return HostedOpenAIModel.from_env()
@@ -103,7 +108,7 @@ def _safe_run_failure_message(exc: Exception) -> str:
     if isinstance(exc, ModelTimeoutError):
         return "Model request timed out."
     if "Model check failed" in str(exc):
-        return "Model readiness check failed."
+        return "Model readiness check failed. If you used your own Gemini key, check that it is correct and active."
     return "Extraction run failed due to a model or provider error."
 
 
@@ -578,6 +583,8 @@ class RunManager:
         self._public = public
         self._own_key_model_factory = own_key_model_factory or self._model_for_own_key
         self.quota: Quota | None = None  # set by the app in public mode
+        self.deferred = False  # serverless: a run is recorded, and done inside a later drive request
+        self.spend: Any = None  # serverless: the shared monthly cap of the site's key
         self._settings = settings
         self._store = store
         self._model_factory = model_factory or default_model_factory
@@ -651,6 +658,19 @@ class RunManager:
                 status.HTTP_400_BAD_REQUEST, f"{name} has more than {limit} pages, the limit of the public demo."
             )
 
+    def _already_read(self, user_id: str, files: Sequence[dict[str, Any]]) -> bool:
+        """True when every file was read without failure in an earlier finished run of this user."""
+        done: set[str] = set()
+        for run in self._store.list_runs(user_id, status="finished", limit=200):
+            path = _records_file(_run_dir(self._settings.data_dir, str(run["run_id"])))
+            try:
+                records = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if records and not any(record.get("status") in ("Failed", "Not Done") for record in records):
+                done.update(str(item["sha256"]) for item in (self._store.get_run(run["run_id"], user_id) or {})["files"])
+        return bool(files) and all(str(item["sha256"]) in done for item in files)
+
     def _take_public_run(self, address: str) -> None:
         """Count one run on the site's key, refusing it when today's limit is reached."""
         assert self._public is not None and self.quota is not None
@@ -706,9 +726,15 @@ class RunManager:
         *,
         allow_reserved: Sequence[str] = (),
         own_key: bool = False,
+        inline: bool = False,
     ) -> None:
         run_id = str(run["run_id"])
         run_dir = _run_dir(self._settings.data_dir, run_id)
+        if self.deferred and not inline:
+            sample = getattr(model, "sample_id", None)
+            kind = "sample" if sample else "own" if own_key else "server"
+            atomic_write_json(run_dir / "job.json", {"kind": kind, "sample": sample})
+            return
 
         def _worker() -> None:
             finished_cleanly = False
@@ -759,10 +785,48 @@ class RunManager:
                 with self._threads_lock:
                     self._threads.pop(run_id, None)
 
+        if inline:
+            _worker()
+            return
         thread = threading.Thread(target=_worker, name=f"sds-run-{run_id}", daemon=True)
         with self._threads_lock:
             self._threads[run_id] = thread
         thread.start()
+
+    def drive_run(self, run_id: str, user_id: str, *, own_key: str | None = None) -> dict[str, Any]:
+        """Do a recorded run now, inside this request (serverless hosting)."""
+        run = self._store.get_run(run_id, user_id)
+        if run is None:
+            raise RunValidationError(status.HTTP_404_NOT_FOUND, "Run not found")
+        run_dir = _run_dir(self._settings.data_dir, run_id)
+        job_path = run_dir / "job.json"
+        if run["status"] != "running" or not job_path.is_file():
+            raise RunValidationError(status.HTTP_409_CONFLICT, "This run is not waiting to be done.")
+        job = json.loads(job_path.read_text(encoding="utf-8"))
+        reservation = None
+        if job["kind"] == "sample":
+            model: ModelClient = SampleModel(next(s for s in load_samples() if s.id == job["sample"]))
+        elif job["kind"] == "own":
+            if not own_key:
+                raise RunValidationError(status.HTTP_400_BAD_REQUEST, "Send your Gemini key again to do this run.")
+            model = self._own_key_model_factory(own_key, run_dir)
+        else:
+            model = self._build_model()
+            if self.spend is not None:
+                reservation = self.spend.reserve(float(run["budget_usd"]))
+                if reservation is None:
+                    job_path.unlink()
+                    self._store.update_run_status(run_id, "failed", SPEND_CAP_MESSAGE)
+                    raise RunValidationError(status.HTTP_429_TOO_MANY_REQUESTS, SPEND_CAP_MESSAGE)
+        job_path.unlink()  # done once, whatever happens next
+        for other in self._store.running_run_ids(user_id):  # never picked up: it must not hold this one back
+            if other != run_id:
+                self._store.update_run_status(other, "interrupted", "The run did not start. Please run the file again.")
+        self._launch_thread(run, model, own_key=job["kind"] != "server", inline=True)
+        if reservation is not None:
+            used, _, _ = read_run_spend(run_dir, model_name=model.model_name)
+            self.spend.settle(reservation, float(run["budget_usd"]), used)
+        return {"run_id": run_id, "status": self._store.get_run(run_id, user_id)["status"]}
 
     def start_run(
         self,
@@ -827,7 +891,10 @@ class RunManager:
         try:
             copied_files, has_list = _copy_batch_snapshot(batch, data_dir=self._settings.data_dir, run_dir=run_dir)
             self._refuse_reserved(copied_files, model, allow_reserved)
-            if self._public is not None and not own_key and sample is None:
+            # a file this visitor already had read comes back from the cache, so it costs no daily run
+            if self._public is not None and not own_key and sample is None and not self._already_read(user_id, copied_files):
+                if self.spend is not None and not self.spend.has_room(float(validated_budget or 0)):
+                    raise RunValidationError(status.HTTP_429_TOO_MANY_REQUESTS, SPEND_CAP_MESSAGE)
                 self._take_public_run(address)
             context_size = getattr(model, "context_size", None)
             prompt_version, _ = default_run_reuse_keys()
@@ -854,6 +921,7 @@ class RunManager:
             "run_id": run_id,
             "status": "running",
             "files_to_send": len(copied_files),
+            **({"needs_drive": True} if self.deferred else {}),
         }
 
     def list_runs_summary(
@@ -874,14 +942,14 @@ class RunManager:
         for item in rows:
             run_dir = _run_dir(self._settings.data_dir, item["run_id"])
             spend_usd, spend_inr, _ = read_run_spend_status(run_dir, model_name=item["model_name"])
-            out.append(
+            out.append(hide_cost(
                 {
                     **item,
                     "spend_usd": round(spend_usd, 6) if spend_usd is not None else "unknown",
                     "spend_inr": round(spend_inr, 4) if spend_inr is not None else "unknown",
                     "needs_no_cap": self._needs_no_cap(item.get("budget_usd")),
-                }
-            )
+                }, user_id
+            ))
         return out
 
     def delete_run(self, run_id: str, user_id: str, *, confirm: bool) -> dict[str, Any]:
@@ -1176,7 +1244,7 @@ class RunManager:
             raise RunValidationError(status.HTTP_404_NOT_FOUND, "Run not found")
         progress = _compute_run_progress(run, _run_dir(self._settings.data_dir, run_id))
         progress["needs_no_cap"] = self._needs_no_cap(run.get("budget_usd"))
-        return progress
+        return hide_cost(progress, user_id)
 
     def get_run_records(self, run_id: str, user_id: str) -> dict[str, Any]:
         """Return extracted records for a user-owned run."""

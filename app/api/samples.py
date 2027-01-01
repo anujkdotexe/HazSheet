@@ -66,6 +66,7 @@ class SampleModel(FakeModel):
         super().__init__([json.dumps(reply) for reply in recorded], model_name=SAMPLE_MODEL_NAME)
         self._seconds = sample.seconds_per_step
         self._last = self.replies[-1]
+        self.sample_id = sample.id
 
     def generate(self, messages: list[dict[str, str]], response_schema: dict[str, Any] | None = None) -> Any:
         time.sleep(self._seconds)

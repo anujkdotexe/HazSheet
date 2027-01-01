@@ -410,7 +410,9 @@ export function NewRunPage({ headingRef }: NewRunPageProps) {
         if (limits) {
           if (kind === "pdf") {
             if (existingCount + acceptedCount >= limits.max_files_per_batch) {
-              rejectedReason = `Batch limit is ${limits.max_files_per_batch} files.`;
+              rejectedReason = limits.max_files_per_batch === 1
+                ? "One file at a time."
+                : `Batch limit is ${limits.max_files_per_batch} files.`;
             } else if (matchesExtensions(file, pdfExtensions) && file.size > limits.max_file_bytes) {
               rejectedReason = `File exceeds maximum size of ${formatBytes(limits.max_file_bytes)}.`;
             }
@@ -632,6 +634,10 @@ export function NewRunPage({ headingRef }: NewRunPageProps) {
       const result = key
         ? await apiClient.startRun(batchIdRef.current, payload, key)
         : await apiClient.startRun(batchIdRef.current, payload);
+      if (result.needs_drive) {
+        // not awaited: the progress page polls while this request does the work
+        void apiClient.driveRun(result.run_id, key || undefined).catch(() => undefined);
+      }
       setConfirmOpen(false);
       dismissedBatchIdRef.current = batchIdRef.current;
       batchIdRef.current = null;
@@ -753,15 +759,19 @@ export function NewRunPage({ headingRef }: NewRunPageProps) {
           return <span>—</span>;
         },
       },
-      {
-        key: "est_cost",
-        header: "Est. Cost",
-        render: (row) => (
-          <span className="mono-text">
-            {row.precheckItem?.will_run ? "Included" : "—"}
-          </span>
-        ),
-      },
+      ...(isPublic
+        ? []
+        : [
+            {
+              key: "est_cost",
+              header: "Est. Cost",
+              render: (row: MergedFileRow) => (
+                <span className="mono-text">
+                  {row.precheckItem?.will_run ? "Included" : "—"}
+                </span>
+              ),
+            },
+          ]),
       {
         key: "actions",
         header: "Action",
@@ -827,7 +837,7 @@ export function NewRunPage({ headingRef }: NewRunPageProps) {
         },
       },
     ],
-    [handleRemoveServerFile],
+    [handleRemoveServerFile, isPublic],
   );
 
   const totalPrecheckPages = useMemo(
@@ -942,6 +952,9 @@ export function NewRunPage({ headingRef }: NewRunPageProps) {
 
       <div className="new-run-grid">
         <div className="new-run-main">
+          {isPublic ? (
+            <p className="muted-note">Files you upload are deleted after about an hour, with their results.</p>
+          ) : null}
           {isPublic && publicSite?.samples?.length ? (
             <SamplePicker samples={publicSite.samples} onPick={(file) => enqueueFiles([file], "pdf")} />
           ) : null}
@@ -1133,7 +1146,7 @@ export function NewRunPage({ headingRef }: NewRunPageProps) {
           })()}
         </p>
         <dl className="confirm-summary-list">
-          {precheck?.sample_run ? null : (
+          {precheck?.sample_run || isPublic ? null : (
             <>
               <dt>Spending cap</dt>
               <dd>{capText}</dd>
@@ -1154,7 +1167,9 @@ export function NewRunPage({ headingRef }: NewRunPageProps) {
           {precheck && !precheck.sample_run ? (
             <>
               <dt>Estimate</dt>
-              <dd>{`${formatEstimateTime(precheck.estimate.estimated_seconds)}, ${formatEstimateCost(precheck.estimate)}`}</dd>
+              <dd>{isPublic
+                ? formatEstimateTime(precheck.estimate.estimated_seconds)
+                : `${formatEstimateTime(precheck.estimate.estimated_seconds)}, ${formatEstimateCost(precheck.estimate)}`}</dd>
             </>
           ) : null}
         </dl>

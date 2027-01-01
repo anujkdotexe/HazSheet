@@ -25,6 +25,7 @@ from sds_core.io.excel_io import (
     sanitize_cell,
 )
 
+from .public import VISITOR_PREFIX
 from .review import ReviewValidationError, sync_run_review_records, validate_safe_id
 from .store import AppStore
 
@@ -181,6 +182,7 @@ def _build_export_workbook_bytes(
     failed_records: list[dict[str, Any]],
     held_records: list[dict[str, Any]],
     mode: str,
+    show_cost: bool = True,
 ) -> bytes:
     wb = openpyxl.Workbook()
     ws_results = wb.active
@@ -396,8 +398,7 @@ def _build_export_workbook_bytes(
         ("Output tokens", out_tok),
         ("Total tokens", in_tok + out_tok),
         ("Elapsed seconds", info.get("elapsed_seconds", 0.0)),
-        ("Spend USD", info.get("spend_usd", "")),
-        ("Spend INR", info.get("spend_inr", "")),
+        *([("Spend USD", info.get("spend_usd", "")), ("Spend INR", info.get("spend_inr", ""))] if show_cost else []),
     ]
     if held_records:
         ws_held = wb.create_sheet("Not exported")
@@ -466,6 +467,7 @@ def export_run(
         failed_records=failed,
         held_records=held,
         mode=mode,
+        show_cost=not user_id.startswith(VISITOR_PREFIX),
     )
 
     if fmt == "xlsx":

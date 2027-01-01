@@ -43,6 +43,7 @@ export const CONTRACT_KEYS = {
   } satisfies Record<keyof MetaResponse, boolean>,
 
   PrecheckResponse: {
+    sample_run: false,
     default_budget_usd: true,
     batch_id: true,
     file_count: true,

@@ -18,6 +18,8 @@ function buildSessionContext(metaOverride?: MetaResponse): AppSessionContextValu
     session: { user_id: "alice" },
     sessionLoading: false,
     sessionNotice: null,
+    publicSite: null,
+    startVisit: async () => {},
     meta: metaOverride ?? MOCK_META,
     metaError: null,
     refreshMeta: vi.fn().mockResolvedValue(undefined),

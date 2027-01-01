@@ -19,6 +19,8 @@ function buildSessionContext(overrides: Partial<AppSessionContextValue> = {}): A
     session: { user_id: "alice" },
     sessionLoading: false,
     sessionNotice: null,
+    publicSite: null,
+    startVisit: async () => {},
     meta: MOCK_META,
     metaError: null,
     refreshMeta: vi.fn().mockResolvedValue(undefined),

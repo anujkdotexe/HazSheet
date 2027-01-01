@@ -19,8 +19,9 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-import httpx
 import pypdfium2 as pdfium
+
+from app.cloud.redis import RedisUnavailableError, pipeline, redis_settings
 
 from sds_core.reference.base import DEFAULT_REFERENCE_DIR
 from sds_core.runtime.store.app_accounts import ROLE_USER
@@ -42,6 +43,7 @@ _ALLOWED_CHANGES = tuple(
         ("DELETE", rf"^/api/batches/{_ID}/files/{_ID}$"),
         ("POST", rf"^/api/batches/{_ID}/run$"),
         ("POST", rf"^/api/runs/{_ID}/stop$"),
+        ("POST", rf"^/api/runs/{_ID}/drive$"),
         ("DELETE", rf"^/api/runs/{_ID}$"),
         ("POST", rf"^/api/runs/{_ID}/export$"),
         ("POST", rf"^/api/records/{_ID}/(open|edit|undo|lifecycle|repeat-decision)$"),
@@ -121,10 +123,23 @@ def hide_spend(payload: dict[str, Any], public: PublicSettings | None) -> dict[s
     }
 
 
-def client_address(forwarded_for: str | None, peer: str) -> str:
-    """The visitor's address behind one trusted proxy, which appends it last to X-Forwarded-For."""
-    last = (forwarded_for or "").split(",")[-1].strip()
-    return last or peer
+def client_address(headers: Any, peer: str) -> str:
+    """The visitor's address. Only Vercel's own header is believed, and only on Vercel, which overwrites whatever a
+    client sends. Anywhere else a forwarding header is the caller's word, so the connection's address is used."""
+    if os.environ.get("VERCEL"):
+        for name in ("x-vercel-forwarded-for", "x-real-ip"):
+            given = (headers.get(name) or "").split(",")[0].strip()
+            if given:
+                return given
+    return peer
+
+
+def hide_cost(payload: dict[str, Any], user_id: str) -> dict[str, Any]:
+    """A run as its owner sees it: a visitor of the public site is shown no spend or cap figures."""
+    if not user_id.startswith(VISITOR_PREFIX):
+        return payload
+    keys = ("spend_usd", "spend_inr", "budget_usd", "budget_inr")
+    return {**payload, **{key: None for key in keys if key in payload}}
 
 
 def check_own_key(value: str | None) -> str | None:
@@ -168,25 +183,21 @@ class Quota:
         self._lock = threading.Lock()
         self._clock = clock or (lambda: datetime.now(UTC))
         self._recent: dict[str, list[float]] = {}
+        self.require_shared = False  # serverless: counts of one instance would not be a limit, so refuse instead
 
     def _shared(self, key: str, seconds: int) -> int | None:
         """Add one to a Redis count and return it; None when Redis is not set up or not reachable."""
-        url, token = os.environ.get("KV_REST_API_URL"), os.environ.get("KV_REST_API_TOKEN")
-        if not url or not token:
-            return None
         try:
-            reply = httpx.post(
-                f"{url}/pipeline", headers={"Authorization": f"Bearer {token}"}, timeout=3,
-                json=[["INCR", key], ["EXPIRE", key, seconds]],
-            )
-            reply.raise_for_status()
-            return int(reply.json()[0]["result"])
-        except Exception as exc:  # noqa: BLE001  # an outage of the counter must not take the demo down
-            _logger.warning("Shared usage limit unavailable (%s); using local counts.", type(exc).__name__)
+            return int(pipeline(["INCR", key], ["EXPIRE", key, seconds])[0])
+        except RedisUnavailableError as exc:
+            if self.require_shared:
+                raise
+            if redis_settings() is not None:  # an outage of the counter must not take the demo down
+                _logger.warning("Shared usage limit unavailable (%s); using local counts.", exc)
             return None
 
     def _hashed(self, address: str, salt: str) -> str:
-        secret = os.environ.get("KV_REST_API_TOKEN") or salt
+        secret = (redis_settings() or ("", salt))[1]
         return hashlib.sha256(f"{secret}{address}".encode()).hexdigest()[:24]
 
     def too_fast(self, address: str, per_minute: int) -> bool:

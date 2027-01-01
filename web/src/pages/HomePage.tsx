@@ -19,6 +19,8 @@ import { cleanDisplayName } from "../utils/filename";
 import { formatLocalDate, formatRunLabel } from "../utils/format";
 
 export function HomePage({ headingRef }: { headingRef?: RefObject<HTMLHeadingElement | null> }) {
+  const { publicSite } = useAppSession();
+  const visitor = publicSite?.public === true;
   const { meta } = useAppSession();
   const [data, setData] = useState<HomeResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -112,7 +114,7 @@ export function HomePage({ headingRef }: { headingRef?: RefObject<HTMLHeadingEle
 
   return (
     <div className="upload-stack">
-      {nearLimit ? (
+      {nearLimit && !visitor ? (
         <div className="state-notice state-notice-warning" role="status">
           Monthly spending limit is nearly reached ({formatUsd(monthly.spend_usd)} / {formatUsd(monthly.limit_usd)}).
         </div>
@@ -171,7 +173,7 @@ export function HomePage({ headingRef }: { headingRef?: RefObject<HTMLHeadingEle
                   })()
                 : null}
               {failedCount > 0 ? <StatTile label="Failed records" value={failedCount} tone="danger" /> : null}
-              {typeof monthly.spend_usd === "number" && Number.isFinite(monthly.spend_usd) ? (
+              {!visitor && typeof monthly.spend_usd === "number" && Number.isFinite(monthly.spend_usd) ? (
                 <StatTile
                   label="Spend against limit"
                   value={
@@ -271,9 +273,11 @@ export function HomePage({ headingRef }: { headingRef?: RefObject<HTMLHeadingEle
                         </PageHeader>
                         <progress className="home-progress-bar" max={100} value={pct} aria-label="Run progress" />
                         <div className="muted-note">
-                          {run.budget_usd !== null
-                            ? `${formatUsd(run.spend_usd)} / ${formatUsd(run.budget_usd)}`
-                            : `${formatUsd(run.spend_usd)} (no run budget)`}{" "}
+                          {visitor
+                            ? null
+                            : run.budget_usd !== null
+                              ? `${formatUsd(run.spend_usd)} / ${formatUsd(run.budget_usd)} `
+                              : `${formatUsd(run.spend_usd)} (no run budget) `}
                           ({run.run_id})
                         </div>
                       </div>
@@ -336,14 +340,18 @@ export function HomePage({ headingRef }: { headingRef?: RefObject<HTMLHeadingEle
                   ),
                 },
                 { key: "files", header: "Files", render: (run) => run.file_count },
-                {
-                  key: "spend",
-                  header: "Spend / Budget",
-                  render: (run) =>
-                    run.budget_usd !== null
-                      ? `${formatUsd(run.spend_usd)} / ${formatUsd(run.budget_usd)}`
-                      : `${formatUsd(run.spend_usd)}`,
-                },
+                ...(visitor
+                  ? []
+                  : [
+                      {
+                        key: "spend",
+                        header: "Spend / Budget",
+                        render: (run: (typeof recentRuns)[number]) =>
+                          run.budget_usd !== null
+                            ? `${formatUsd(run.spend_usd)} / ${formatUsd(run.budget_usd)}`
+                            : `${formatUsd(run.spend_usd)}`,
+                      },
+                    ]),
                 {
                   key: "actions",
                   header: "Actions",

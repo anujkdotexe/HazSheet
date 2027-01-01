@@ -126,7 +126,10 @@ class PublicModeTest(PublicModeBase):
         self.app.state.run_manager.join_all(timeout=60)
         self.assertEqual(202, response.status_code, response.text)
         run = self.client.get(f"/api/runs/{response.json()['run_id']}").json()
-        self.assertEqual(0.25, run["budget_usd"])
+        self.assertIsNone(run["budget_usd"])  # a visitor is shown no cost figures
+        user_id = self.client.get("/api/session").json()["user_id"]
+        stored = self.app.state.run_manager._store.get_run(run["run_id"], user_id)
+        self.assertEqual(0.25, stored["budget_usd"])
         self.assertEqual(403, self.client.post(
             f"/api/batches/{self.upload()}/run", json={"confirm": True, "no_cap": True}
         ).status_code)
@@ -227,7 +230,7 @@ class LimitTest(unittest.TestCase):
 
         env = {"KV_REST_API_URL": "https://kv.example.org", "KV_REST_API_TOKEN": "made-up"}
         with tempfile.TemporaryDirectory() as folder, mock.patch.dict(os.environ, env), \
-                mock.patch("app.api.public.httpx.post", post):
+                mock.patch("app.cloud.redis.httpx.post", post):
             first, second = Quota(Path(folder) / "a.json"), Quota(Path(folder) / "b.json")  # two instances
             self.assertIsNone(first.take("run", "203.0.113.9", per_address=1, total=5))
             self.assertEqual("address", second.take("run", "203.0.113.9", per_address=1, total=5))

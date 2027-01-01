@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd web && npm ci && npm run build",
+  "functions": {
+    "app/cloud/entry.py": {
+      "maxDuration": 300,
+      "includeFiles": "{web/dist,reference,examples}/**",
+      "excludeFiles": "{tests,web/node_modules,web/src}/**"
+    }
+  },
+  "crons": [{ "path": "/api/cron/purge", "schedule": "17 3 * * *" }]
+}

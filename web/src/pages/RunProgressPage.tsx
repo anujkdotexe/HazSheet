@@ -160,6 +160,7 @@ function describeRunOutcome(runData: RunProgressResponse): { title: string; next
 
 export function RunProgressPage({ headingRef }: RunProgressPageProps) {
   const { publicSite } = useAppSession();
+  const visitor = publicSite?.public === true;
   const { runId = "" } = useParams();
   const location = useLocation();
   const locationState = (location.state as RunLocationState | null) ?? null;
@@ -532,7 +533,7 @@ export function RunProgressPage({ headingRef }: RunProgressPageProps) {
 
         <div className="stat-tile-grid">
           <StatTile label="Elapsed" value={formatElapsed(runData?.created_at, runData?.updated_at, currentStatus, nowMs)} />
-          {typeof runData?.spend_usd === "number" && Number.isFinite(runData.spend_usd) ? (
+          {!visitor && typeof runData?.spend_usd === "number" && Number.isFinite(runData.spend_usd) ? (
             <StatTile
               label="Spend so far (estimate)"
               value={`${formatMoney(runData.spend_usd, "$")}${
@@ -542,7 +543,7 @@ export function RunProgressPage({ headingRef }: RunProgressPageProps) {
               }${runData.budget_usd !== null && runData.budget_usd !== undefined ? ` / $${runData.budget_usd}` : ""}`}
             />
           ) : null}
-          {monthlySpend && typeof monthlySpend.spend_usd === "number" && Number.isFinite(monthlySpend.spend_usd) ? (
+          {!visitor && monthlySpend && typeof monthlySpend.spend_usd === "number" && Number.isFinite(monthlySpend.spend_usd) ? (
             <StatTile
               label={`Month ${monthlySpend.month}`}
               value={`${formatMoney(monthlySpend.spend_usd, "$")}${

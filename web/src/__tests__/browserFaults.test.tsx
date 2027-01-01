@@ -18,6 +18,8 @@ function buildSessionContext(meta: MetaResponse = MOCK_META): AppSessionContextV
     session: { user_id: "alice" },
     sessionLoading: false,
     sessionNotice: null,
+    publicSite: null,
+    startVisit: async () => {},
     meta,
     metaError: null,
     refreshMeta: vi.fn().mockResolvedValue(undefined),

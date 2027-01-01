@@ -73,6 +73,8 @@ function session(meta: MetaResponse = META): AppSessionContextValue {
     session: { user_id: "owner" },
     sessionLoading: false,
     sessionNotice: null,
+    publicSite: null,
+    startVisit: async () => {},
     meta,
     metaError: null,
     refreshMeta: vi.fn().mockResolvedValue(undefined),

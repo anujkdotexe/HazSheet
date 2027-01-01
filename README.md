@@ -33,11 +33,40 @@ npm --prefix web run build
 .\.venv\Scripts\python.exe -m tools.demo_app --public
 ```
 
-Open `http://localhost:8000` and choose Try the demo. No key or network is needed: the replies are scripted.
+Open `http://localhost:8000` and choose Try the demo. No key or network is needed: the replies are scripted, so a file of your own gets the same answers as a sample.
 
 To use a real model, copy `.env.example` to `.env` and add your own Gemini key, set a password with `python -m app.api.set_password --admin --user-id owner`, then start `python -m app.api`.
 
-For a public site set `HAZSHEET_PUBLIC=1`, `HAZSHEET_PUBLIC_HOST`, `HOSTED_PROFILE=gemini`, `GEMINI_API_KEY`, `GEMINI_BASE_URL`, `GEMINI_MODEL_NAME` and `SDS_MONTHLY_LIMIT_USD` on the server, behind one HTTPS proxy. `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis) are optional and keep the usage counts across restarts. Limits are in `reference/public_limits.json`.
+## Test it
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -t .
+```
+
+```powershell
+npm --prefix web test
+```
+
+```powershell
+npm --prefix web run typecheck
+```
+
+## Deploy on Vercel
+
+Import the repository, add Neon Postgres and Upstash Redis from the Vercel Marketplace, and set these variables:
+
+| Variable | Value |
+|---|---|
+| `HAZSHEET_PUBLIC` | `1` |
+| `HAZSHEET_PUBLIC_HOST` | the site's host name, without `https://` |
+| `HOSTED_PROFILE` | `gemini` |
+| `GEMINI_API_KEY`, `GEMINI_BASE_URL`, `GEMINI_MODEL_NAME` | the key, its OpenAI compatible address and the model |
+| `DATABASE_URL` | the Neon pooled connection string |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash REST address and token (`UPSTASH_REDIS_REST_*` also works) |
+| `CRON_SECRET` | any long random text, for the daily clean up |
+| `SDS_MONTHLY_LIMIT_USD` | optional monthly cap for the key, 5 if not set |
+
+How it works there: each visitor's files and database are kept in Postgres, limits and the monthly cap in Redis, and a run happens inside one request while the page polls its progress. Only the host named above is accepted. Limits are in `reference/public_limits.json`. This is the supported way to run a public site: the local server keeps its usage counts in memory.
 
 ## Licence
 

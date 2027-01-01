@@ -117,9 +117,10 @@ def _date(raw: dict[str, Any], pages: Pages, words: Words) -> tuple[list[dict[st
 
 def _own_verdict(raw: dict[str, Any]) -> list[dict[str, Any]]:
     """The agent itself must say Ready, raise no doubt and be highly confident of every value."""
+    why = None if raw["status"] == "Ready" else str(raw.get("review_reason") or "").strip() or "no reason given"
+    # a doubt that is also the reason given for review is said once
     found = [_item("brain_model_doubt", "Model", f"Model doubt: {doubt}") for doubt in raw["doubts"]]
-    if raw["status"] != "Ready":
-        why = str(raw.get("review_reason") or "").strip() or "no reason given"
+    if why is not None and why not in [str(doubt).strip() for doubt in raw["doubts"]]:
         found.append(_item("brain_model_review", "Model", f"Model asks for review: {why}"))
     found += [
         _item("brain_low_confidence", label, f"Model is not highly confident of {label}", item.get("page"))

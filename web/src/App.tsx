@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useMatch } from "react-router";
 import { apiClient } from "./api/client";
 import { Button } from "./components/Button";
@@ -283,7 +283,11 @@ export function AppFrame() {
             path="/archive"
             element={
               <RequireAuth>
-                <ArchivePage headingRef={headingRef} />
+                {publicSite?.public ? (
+                  <NotFoundPage headingRef={headingRef} />
+                ) : (
+                  <ArchivePage headingRef={headingRef} />
+                )}
               </RequireAuth>
             }
           />
@@ -315,7 +319,11 @@ export function AppFrame() {
             path="/quality"
             element={
               <RequireAuth>
-                <QualityPage headingRef={headingRef} />
+                {publicSite?.public ? (
+                  <NotFoundPage headingRef={headingRef} />
+                ) : (
+                  <QualityPage headingRef={headingRef} />
+                )}
               </RequireAuth>
             }
           />

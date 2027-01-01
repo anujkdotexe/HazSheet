@@ -20,6 +20,8 @@ import { formatRunLabel } from "../utils/format";
 import { useAppSession } from "../state/useAppSession";
 
 export function RunHistoryPage({ headingRef }: { headingRef?: RefObject<HTMLHeadingElement | null> }) {
+  const { publicSite } = useAppSession();
+  const visitor = publicSite?.public === true;
   const { meta } = useAppSession();
   const navigate = useNavigate();
   const [statusFilter, setStatusFilter] = useState("");
@@ -231,15 +233,19 @@ export function RunHistoryPage({ headingRef }: { headingRef?: RefObject<HTMLHead
                 className: "table-col-nowrap",
                 render: (run) => `${run.file_count} ${run.file_count === 1 ? "file" : "files"}`,
               },
-              {
-                key: "spend",
-                header: "Spend / Budget",
-                className: "table-col-nowrap",
-                render: (run) =>
-                  run.budget_usd !== null
-                    ? `${formatUsd(run.spend_usd)} / ${formatUsd(run.budget_usd)}`
-                    : formatUsd(run.spend_usd),
-              },
+              ...(visitor
+                ? []
+                : [
+                    {
+                      key: "spend",
+                      header: "Spend / Budget",
+                      className: "table-col-nowrap",
+                      render: (run: (typeof runs)[number]) =>
+                        run.budget_usd !== null
+                          ? `${formatUsd(run.spend_usd)} / ${formatUsd(run.budget_usd)}`
+                          : formatUsd(run.spend_usd),
+                    },
+                  ]),
               {
                 key: "outcome",
                 header: "Outcome",
@@ -261,9 +267,11 @@ export function RunHistoryPage({ headingRef }: { headingRef?: RefObject<HTMLHead
                 render: (run) => (
                   <FormActions className="history-actions">
                     <LinkButton to={`/runs/${run.run_id}/results`}>Open</LinkButton>
-                    <Button type="button" onClick={() => void openRerunDialog(run)}>
-                      Re-run file
-                    </Button>
+                    {visitor ? null : (
+                      <Button type="button" onClick={() => void openRerunDialog(run)}>
+                        Re-run file
+                      </Button>
+                    )}
                     <Button
                       type="button"
                       variant="destructive"

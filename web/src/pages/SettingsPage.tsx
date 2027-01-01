@@ -30,6 +30,8 @@ function parseOptionalUsd(raw: string, label: string): { value: number | null; c
 }
 
 export function SettingsPage({ headingRef }: { headingRef?: RefObject<HTMLHeadingElement | null> }) {
+  const { publicSite } = useAppSession();
+  const visitor = publicSite?.public === true;
   const { session, theme, setTheme, refreshMeta } = useAppSession();
   const sharedReadOnly = session?.role === "user"; // the server refuses the change as well
   const [settings, setSettings] = useState<SettingsResponse | null>(null);
@@ -230,65 +232,67 @@ export function SettingsPage({ headingRef }: { headingRef?: RefObject<HTMLHeadin
           ) : null}
         </Card>
 
-        <Card aria-labelledby="settings-budget-heading">
-          <h2 id="settings-budget-heading" className="section-title">
-            Spending limits
-          </h2>
-          <FilterBar>
-            <div className="filter-field">
-              <label htmlFor="settings-default-budget">Default run limit (USD)</label>
-              <input
-                id="settings-default-budget"
-                type="number"
-                step="0.01"
-                min="0.01"
-                placeholder="No default cap"
-                value={defaultBudgetInput}
-                disabled={sharedReadOnly}
-                onChange={(e) => setDefaultBudgetInput(e.target.value)}
-              />
-            </div>
+        {visitor ? null : (
+          <Card aria-labelledby="settings-budget-heading">
+            <h2 id="settings-budget-heading" className="section-title">
+              Spending limits
+            </h2>
+            <FilterBar>
+              <div className="filter-field">
+                <label htmlFor="settings-default-budget">Default run limit (USD)</label>
+                <input
+                  id="settings-default-budget"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  placeholder="No default cap"
+                  value={defaultBudgetInput}
+                  disabled={sharedReadOnly}
+                  onChange={(e) => setDefaultBudgetInput(e.target.value)}
+                />
+              </div>
 
-            <div className="filter-field">
-              <label htmlFor="settings-monthly-limit">Monthly spending limit (USD)</label>
-              <input
-                id="settings-monthly-limit"
-                type="number"
-                step="0.01"
-                min="0.01"
-                placeholder="No monthly cap"
-                value={monthlyLimitInput}
-                disabled={sharedReadOnly}
-                onChange={(e) => setMonthlyLimitInput(e.target.value)}
-              />
-            </div>
-          </FilterBar>
+              <div className="filter-field">
+                <label htmlFor="settings-monthly-limit">Monthly spending limit (USD)</label>
+                <input
+                  id="settings-monthly-limit"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  placeholder="No monthly cap"
+                  value={monthlyLimitInput}
+                  disabled={sharedReadOnly}
+                  onChange={(e) => setMonthlyLimitInput(e.target.value)}
+                />
+              </div>
+            </FilterBar>
 
-          {settings?.monthly_limit_note ? (
-            <div className="state-notice state-notice-info">
-              <p>{settings.monthly_limit_note}</p>
-            </div>
-          ) : null}
+            {settings?.monthly_limit_note ? (
+              <div className="state-notice state-notice-info">
+                <p>{settings.monthly_limit_note}</p>
+              </div>
+            ) : null}
 
-          {saveError ? (
-            <div className="state-notice state-notice-error" role="alert">
-              <p>{saveError}</p>
-            </div>
-          ) : null}
-          {saveSuccess ? (
-            <div className="state-notice state-notice-info" role="status">
-              <p>{saveSuccess}</p>
-            </div>
-          ) : null}
+            {saveError ? (
+              <div className="state-notice state-notice-error" role="alert">
+                <p>{saveError}</p>
+              </div>
+            ) : null}
+            {saveSuccess ? (
+              <div className="state-notice state-notice-info" role="status">
+                <p>{saveSuccess}</p>
+              </div>
+            ) : null}
 
-          {sharedReadOnly ? null : (
-            <FormActions>
-              <Button type="submit" variant="primary" disabled={saving}>
-                {saving ? "Saving..." : "Save settings"}
-              </Button>
-            </FormActions>
-          )}
-        </Card>
+            {sharedReadOnly ? null : (
+              <FormActions>
+                <Button type="submit" variant="primary" disabled={saving}>
+                  {saving ? "Saving..." : "Save settings"}
+                </Button>
+              </FormActions>
+            )}
+          </Card>
+        )}
       </form>
 
 

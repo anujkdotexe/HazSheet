@@ -12,6 +12,8 @@ function makeSessionValue(): AppSessionContextValue {
     session: { user_id: "u1" },
     sessionLoading: false,
     sessionNotice: null,
+    publicSite: null,
+    startVisit: async () => {},
     meta: MOCK_META,
     metaError: null,
     theme: "light",

@@ -13,7 +13,8 @@ import { ADMIN_VIEW_NOTICE } from "../utils/notices";
 import { APP_SHORTCUTS } from "../utils/shortcuts";
 
 export function HelpPage({ headingRef }: { headingRef?: RefObject<HTMLHeadingElement | null> }) {
-  const { meta } = useAppSession();
+  const { meta, publicSite } = useAppSession();
+  const visitor = publicSite?.public === true;
   const [reasonQuery, setReasonQuery] = useState("");
   const { mandatoryReasons, advisoryReasons } = useMemo(() => {
     const q = reasonQuery.trim().toLowerCase();
@@ -40,38 +41,76 @@ export function HelpPage({ headingRef }: { headingRef?: RefObject<HTMLHeadingEle
         </FormActions>
       </PageHeader>
 
-      <Card aria-labelledby="help-privacy-heading">
-        <h2 id="help-privacy-heading" className="section-title">
-          Who can see your files
-        </h2>
-        <p>{ADMIN_VIEW_NOTICE}</p>
-        <p>Other users cannot open your files.</p>
-      </Card>
+      {visitor ? (
+        <>
+          <Card aria-labelledby="help-privacy-heading">
+            <h2 id="help-privacy-heading" className="section-title">
+              Who can see your files
+            </h2>
+            <p>
+              Other visitors cannot open your files. They are deleted after about an hour. Pages of your own uploads
+              are sent to Google Gemini. See <Link to="/privacy">privacy</Link>.
+            </p>
+          </Card>
+          <Card aria-labelledby="help-first-use-heading">
+            <h2 id="help-first-use-heading" className="section-title">
+              Getting started
+            </h2>
+            <ol className="help-guide-list">
+              <li>
+                <strong>Add a file:</strong> Open <Link to="/runs/new">New run</Link> and pick a sample, or add one
+                PDF of your own.
+              </li>
+              <li>
+                <strong>Watch progress:</strong> The run page shows the steps. You can stop a run there.
+              </li>
+              <li>
+                <strong>Review:</strong> Open a record to check each value against the highlighted page, edit it, then
+                approve it or send it back.
+              </li>
+              <li>
+                <strong>Export:</strong> Open <Link to="/downloads">Downloads</Link> to get the records as Excel or
+                ZIP.
+              </li>
+            </ol>
+          </Card>
+        </>
+      ) : (
+        <>
+          <Card aria-labelledby="help-privacy-heading">
+            <h2 id="help-privacy-heading" className="section-title">
+              Who can see your files
+            </h2>
+            <p>{ADMIN_VIEW_NOTICE}</p>
+            <p>Other users cannot open your files.</p>
+          </Card>
 
-      <Card aria-labelledby="help-first-use-heading">
-        <h2 id="help-first-use-heading" className="section-title">
-          Getting started
-        </h2>
-        <ol className="help-guide-list">
-          <li>
-            <strong>Stage and check files:</strong> Open <Link to="/runs/new">New run</Link>, add PDFs, a ZIP
-            archive, or an Excel file list, and review any flagged page limits, scans, or duplicates before starting.
-          </li>
-          <li>
-            <strong>Monitor progress:</strong> Watch live file counts and spend against your run limit. Runs stop if a
-            spending limit is reached, and you can stop or retry failed files from the run page.
-          </li>
-          <li>
-            <strong>Review flagged records:</strong> Open any record needing checks to verify extracted fields against
-            the highlighted PDF page, edit values, approve or send back, or compare repeats.
-          </li>
-          <li>
-            <strong>Export results:</strong> Open <Link to="/downloads">Downloads</Link> to export Ready only (records a
-            person approved), Ready, not yet approved (records marked Ready by the system that nobody has approved), or
-            Everything with status, in Excel or ZIP format.
-          </li>
-        </ol>
-      </Card>
+          <Card aria-labelledby="help-first-use-heading">
+            <h2 id="help-first-use-heading" className="section-title">
+              Getting started
+            </h2>
+            <ol className="help-guide-list">
+              <li>
+                <strong>Stage and check files:</strong> Open <Link to="/runs/new">New run</Link>, add PDFs, a ZIP
+                archive, or an Excel file list, and review any flagged page limits, scans, or duplicates before starting.
+              </li>
+              <li>
+                <strong>Monitor progress:</strong> Watch live file counts and spend against your run limit. Runs stop if a
+                spending limit is reached, and you can stop or retry failed files from the run page.
+              </li>
+              <li>
+                <strong>Review flagged records:</strong> Open any record needing checks to verify extracted fields against
+                the highlighted PDF page, edit values, approve or send back, or compare repeats.
+              </li>
+              <li>
+                <strong>Export results:</strong> Open <Link to="/downloads">Downloads</Link> to export Ready only (records a
+                person approved), Ready, not yet approved (records marked Ready by the system that nobody has approved), or
+                Everything with status, in Excel or ZIP format.
+              </li>
+            </ol>
+          </Card>
+        </>
+      )}
 
       <div className="home-two-col">
         <Card aria-labelledby="help-statuses-heading">

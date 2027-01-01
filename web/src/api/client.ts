@@ -233,10 +233,17 @@ export const apiClient = {
   getPublicSite: () => requestJson<PublicSite>("/api/public", {}, { skipUnauthorized: true }),
   startVisit: () => requestJson<SessionInfo>("/api/session/visitor", { method: "POST" }, { skipUnauthorized: true }),
   startRun: (batchId: string, payload: RunStartPayload, ownKey?: string) =>
-    requestJson<{ run_id: string; status: string }>(`/api/batches/${encodeURIComponent(batchId)}/run`, {
+    requestJson<{ run_id: string; status: string; needs_drive?: boolean }>(`/api/batches/${encodeURIComponent(batchId)}/run`, {
       method: "POST",
       body: JSON.stringify(payload),
       // The visitor's own key goes with this one request and is kept nowhere else.
+      ...(ownKey ? { headers: { "X-Gemini-Key": ownKey } } : {}),
+    }),
+
+  /** Serverless hosting: the run is done inside this request, which stays open until it ends. */
+  driveRun: (runId: string, ownKey?: string) =>
+    requestJson<{ run_id: string; status: string }>(`/api/runs/${encodeURIComponent(runId)}/drive`, {
+      method: "POST",
       ...(ownKey ? { headers: { "X-Gemini-Key": ownKey } } : {}),
     }),
 

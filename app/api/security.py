@@ -99,11 +99,11 @@ async def enforce_security(request: Request, call_next: object) -> JSONResponse:
 
 
 def request_address(request: Request) -> str:
-    """The caller's address: the proxy's last entry in public mode, else the connection's."""
+    """The caller's address: Vercel's header there, else the connection's."""
     peer = request.client.host if request.client and request.client.host else "local"
     if not request.app.state.settings.public_host:
         return peer
-    return client_address(request.headers.get("x-forwarded-for"), peer)
+    return client_address(request.headers, peer)
 
 
 def current_user_id(request: Request) -> str:

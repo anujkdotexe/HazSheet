@@ -89,6 +89,24 @@ async def start_run_route(
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
 
+@router.post("/api/runs/{run_id}/drive", response_model=None)
+async def drive_run_route(
+    run_id: str,
+    request: Request,
+    user_id: str = Depends(current_user_id),
+) -> JSONResponse | dict[str, Any]:
+    """Do a recorded run inside this request. Only the serverless site records runs; elsewhere there are none."""
+    mgr = _manager(request)
+    try:
+        own_key = check_own_key(request.headers.get(OWN_KEY_HEADER))
+    except ValueError as exc:
+        return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"detail": str(exc)})
+    try:
+        return await anyio.to_thread.run_sync(lambda: mgr.drive_run(run_id, user_id, own_key=own_key))
+    except RunValidationError as exc:
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+
+
 @router.get("/api/home", response_model=None)
 async def get_home_route(
     request: Request,

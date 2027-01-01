@@ -22,8 +22,9 @@ export const LEGAL_PAGES: Record<LegalKind, { title: string; parts: Part[] }> = 
         heading: "What the demo keeps",
         text: [
           "You do not create an account. Starting the demo makes a temporary visitor session, held by one cookie that is used only to keep you signed in to that session.",
-          "Your uploaded file, the records read from it and your exports are stored on the server. They are cleared about an hour after the visit starts, the next time the server runs its clean up. You can clear them sooner with Delete my data in Settings.",
-          "A short activity record (visitor number, time and action) and the cost of model calls are kept after that. They do not contain your file.",
+          "Your uploaded file, the records read from it and your exports are stored on the server or its database. A visit ends about an hour after it starts, and its data is then deleted at the next clean up, at the latest within a day. You can clear it sooner with Delete my data in Settings.",
+          "The hosted site runs on Vercel, with visit data in a Neon Postgres database and usage counts in Upstash Redis.",
+          "Usage counts and the total cost of model calls are kept after that. A short activity record (visitor number, time and action) may also be kept. None of these contain your file.",
         ],
       },
       {
