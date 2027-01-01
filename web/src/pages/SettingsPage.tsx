@@ -152,7 +152,7 @@ export function SettingsPage({ headingRef }: { headingRef?: RefObject<HTMLHeadin
       setDeleteConfirmText("");
       setDeleteSuccess(
         `Deleted ${res.deleted_runs} ${res.deleted_runs === 1 ? "run" : "runs"}.${
-          res.monthly_ledger_preserved ? " The monthly spend record was kept." : ""
+          res.monthly_ledger_preserved && !visitor ? " The monthly spend record was kept." : ""
         }`,
       );
     } catch (err: unknown) {
@@ -198,7 +198,7 @@ export function SettingsPage({ headingRef }: { headingRef?: RefObject<HTMLHeadin
       </Card>
 
       <form className="upload-stack" onSubmit={(e) => void handleSave(e)}>
-        {sharedReadOnly ? (
+        {sharedReadOnly && !visitor ? (
           <p className="muted-note">The model and spending limits are shared. Only an Admin can change them.</p>
         ) : null}
         <Card aria-labelledby="settings-model-heading">
@@ -301,8 +301,7 @@ export function SettingsPage({ headingRef }: { headingRef?: RefObject<HTMLHeadin
           Stored data
         </h2>
         <p className="muted-note">
-          Permanently remove your runs, uploaded batches, and review history from this workspace. Monthly spend totals
-          remain recorded.
+          Permanently remove your runs, uploaded batches, and review history from this workspace. {visitor ? null : "Monthly spend totals remain recorded."}
         </p>
 
         {deleteError ? (
