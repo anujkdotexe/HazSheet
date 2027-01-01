@@ -1,0 +1,294 @@
+{
+  "allowed_transitions": [
+    "Approved",
+    "In review",
+    "Left unresolved",
+    "Not an SDS",
+    "Sent back"
+  ],
+  "approve_blocked_reason": null,
+  "case_type": "",
+  "current_record": {
+    "boundary_details": null,
+    "boundary_verdict": null,
+    "case_type": null,
+    "container": "Single",
+    "conversion_events": [
+      {
+        "rule": "read_with",
+        "value": "brain-v0|"
+      }
+    ],
+    "doc_type": "SDS",
+    "doubt_origins": [
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Title",
+        "page": 1,
+        "reason": "Title: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Jurisdiction",
+        "page": 1,
+        "reason": "Jurisdiction: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Manufacturer",
+        "page": 1,
+        "reason": "Manufacturer: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Supplier",
+        "page": 1,
+        "reason": "Supplier: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Language",
+        "page": 1,
+        "reason": "Language: high confidence. labelled on the page"
+      }
+    ],
+    "doubts": [],
+    "file_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "file_id": "file_contract_2",
+    "file_name": "beta.pdf",
+    "file_number": 2,
+    "format_type": "16-section",
+    "has_exposure_scenario": false,
+    "incomplete": false,
+    "jurisdiction": {
+      "as_written": "United States",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "OSHA 29 CFR 1910.1200 (United States)",
+      "value": "United States"
+    },
+    "jurisdiction_evidence": [],
+    "jurisdiction_source": "section15_or_top",
+    "kit_cover_pages": [],
+    "kit_id": null,
+    "kit_role": null,
+    "languages": [
+      {
+        "as_written": "English",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Language: English",
+        "value": "English"
+      }
+    ],
+    "manufacturers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "multiple_sds_checked": true,
+    "numbers": [],
+    "page_from": 1,
+    "page_to": 1,
+    "review_origins": [],
+    "review_reasons": [],
+    "revision_date": {
+      "as_written": null,
+      "basis": "explicit",
+      "page": null,
+      "quote": null,
+      "value": null
+    },
+    "revision_date_kind": null,
+    "sds_identifiers": [],
+    "sections_found": 16,
+    "starting_page": null,
+    "status": "Ready",
+    "suppliers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "title": {
+      "as_written": "Beta Needs Review",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "Product name: Beta Needs Review",
+      "value": "Beta Needs Review"
+    },
+    "version_number": {
+      "as_written": null,
+      "basis": "explicit",
+      "page": null,
+      "quote": null,
+      "value": null
+    }
+  },
+  "events": [],
+  "file_id": "file_contract_2",
+  "file_name": "beta.pdf",
+  "flagged_checks": [],
+  "flagged_checks_note": "Only checks that flagged an issue are listed; unlisted checks are not shown as passed.",
+  "is_finished": false,
+  "is_read_only": false,
+  "is_repeat_candidate": false,
+  "last_note": null,
+  "lifecycle": "Not reviewed",
+  "original_record": {
+    "boundary_details": null,
+    "boundary_verdict": null,
+    "case_type": null,
+    "container": "Single",
+    "conversion_events": [
+      {
+        "rule": "read_with",
+        "value": "brain-v0|"
+      }
+    ],
+    "doc_type": "SDS",
+    "doubt_origins": [
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Title",
+        "page": 1,
+        "reason": "Title: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Jurisdiction",
+        "page": 1,
+        "reason": "Jurisdiction: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Manufacturer",
+        "page": 1,
+        "reason": "Manufacturer: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Supplier",
+        "page": 1,
+        "reason": "Supplier: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Language",
+        "page": 1,
+        "reason": "Language: high confidence. labelled on the page"
+      }
+    ],
+    "doubts": [],
+    "file_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "file_id": "file_contract_2",
+    "file_name": "beta.pdf",
+    "file_number": 2,
+    "format_type": "16-section",
+    "has_exposure_scenario": false,
+    "incomplete": false,
+    "jurisdiction": {
+      "as_written": "United States",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "OSHA 29 CFR 1910.1200 (United States)",
+      "value": "United States"
+    },
+    "jurisdiction_evidence": [],
+    "jurisdiction_source": "section15_or_top",
+    "kit_cover_pages": [],
+    "kit_id": null,
+    "kit_role": null,
+    "languages": [
+      {
+        "as_written": "English",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Language: English",
+        "value": "English"
+      }
+    ],
+    "manufacturers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "multiple_sds_checked": true,
+    "numbers": [],
+    "page_from": 1,
+    "page_to": 1,
+    "review_origins": [],
+    "review_reasons": [],
+    "revision_date": {
+      "as_written": null,
+      "basis": "explicit",
+      "page": null,
+      "quote": null,
+      "value": null
+    },
+    "revision_date_kind": null,
+    "sds_identifiers": [],
+    "sections_found": 16,
+    "starting_page": null,
+    "status": "Ready",
+    "suppliers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "title": {
+      "as_written": "Beta Needs Review",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "Product name: Beta Needs Review",
+      "value": "Beta Needs Review"
+    },
+    "version_number": {
+      "as_written": null,
+      "basis": "explicit",
+      "page": null,
+      "quote": null,
+      "value": null
+    }
+  },
+  "page_from": 1,
+  "page_to": 1,
+  "record_id": "rec_contract_2",
+  "repeat_decision": null,
+  "rerun_at": null,
+  "rerun_conflict": false,
+  "rerun_record": null,
+  "rerun_removed": false,
+  "run_id": "run_contract_1",
+  "system_status": "Ready",
+  "unit_key": "0000000000000000000000000000000000000000000000000000000000000000",
+  "updated_at": "2026-12-18T12:00:00+00:00",
+  "updated_by": "owner",
+  "user_id": "owner",
+  "version": 1
+}

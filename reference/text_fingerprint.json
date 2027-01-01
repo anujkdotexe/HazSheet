@@ -1,0 +1,7 @@
+{
+  "description": "Cleaned-text fingerprint of a file, used to find a near-identical copy of an earlier listed file. A file with fewer cleaned characters than min_cleaned_chars is never compared. A line that is only a page number is removed before the text is compared: the page word (any of page_words) with a number, optionally 'of' or '/' and a total, or a number with 'of' or '/' and a total (anywhere on the page); or a lone number of at most max_page_number_digits digits, but only among the first or last lone_number_edge_lines non-empty lines of the page, because a number alone in the middle of a page is usually a table cell (a changed concentration must not be hidden). Nothing else is removed.",
+  "min_cleaned_chars": 200,
+  "page_words": ["page"],
+  "max_page_number_digits": 3,
+  "lone_number_edge_lines": 3
+}

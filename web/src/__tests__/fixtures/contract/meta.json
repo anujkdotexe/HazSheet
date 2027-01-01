@@ -1,0 +1,555 @@
+{
+  "case_types": [
+    "Repeat",
+    "Possible repeat"
+  ],
+  "fields": [
+    {
+      "editable": false,
+      "key": "file_name",
+      "kind": "text",
+      "label": "File Name",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "file_name"
+    },
+    {
+      "editable": false,
+      "key": "page_from",
+      "kind": "integer",
+      "label": "Page From",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "page_from"
+    },
+    {
+      "editable": false,
+      "key": "page_to",
+      "kind": "integer",
+      "label": "Page To",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "page_to"
+    },
+    {
+      "editable": true,
+      "key": "doc_type",
+      "kind": "text",
+      "label": "Doc Type",
+      "main_column": true,
+      "mandatory": true,
+      "results_key": "doc_type"
+    },
+    {
+      "editable": true,
+      "key": "title",
+      "kind": "object",
+      "label": "Title (product name)",
+      "main_column": true,
+      "mandatory": true,
+      "results_key": "title"
+    },
+    {
+      "editable": true,
+      "key": "manufacturers",
+      "kind": "object_list",
+      "label": "Manufacturer",
+      "main_column": true,
+      "mandatory": false,
+      "results_key": "manufacturer"
+    },
+    {
+      "editable": true,
+      "key": "suppliers",
+      "kind": "object_list",
+      "label": "Supplier",
+      "main_column": true,
+      "mandatory": true,
+      "results_key": "supplier"
+    },
+    {
+      "editable": true,
+      "key": "languages",
+      "kind": "object_list",
+      "label": "Language",
+      "main_column": true,
+      "mandatory": true,
+      "results_key": "language"
+    },
+    {
+      "editable": true,
+      "key": "jurisdiction",
+      "kind": "object",
+      "label": "Jurisdiction",
+      "main_column": true,
+      "mandatory": true,
+      "results_key": "jurisdiction"
+    },
+    {
+      "editable": false,
+      "key": "jurisdiction_source",
+      "kind": "text",
+      "label": "Jurisdiction Source",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "jurisdiction_source"
+    },
+    {
+      "editable": false,
+      "key": "jurisdiction_evidence",
+      "kind": "list",
+      "label": "Jurisdiction evidence",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "jurisdiction_evidence"
+    },
+    {
+      "editable": true,
+      "key": "revision_date",
+      "kind": "object",
+      "label": "Revision Date (MM/DD/YYYY)",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "revision_date"
+    },
+    {
+      "editable": false,
+      "key": "revision_date_kind",
+      "kind": "text",
+      "label": "Revision date kind",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "revision_date_kind"
+    },
+    {
+      "editable": true,
+      "key": "version_number",
+      "kind": "object",
+      "label": "Version Number",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "version_number"
+    },
+    {
+      "editable": true,
+      "key": "numbers",
+      "kind": "number_list",
+      "label": "Numbers",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "numbers"
+    },
+    {
+      "editable": true,
+      "key": "sds_identifiers",
+      "kind": "object_list",
+      "label": "Document Number",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "sds_identifiers"
+    },
+    {
+      "editable": true,
+      "key": "container",
+      "kind": "text",
+      "label": "Container",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "container"
+    },
+    {
+      "editable": true,
+      "key": "has_exposure_scenario",
+      "kind": "boolean",
+      "label": "Has Exposure Scenario",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "has_exposure_scenario"
+    },
+    {
+      "editable": true,
+      "key": "starting_page",
+      "kind": "integer",
+      "label": "Starting Page",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "starting_page"
+    },
+    {
+      "editable": false,
+      "key": "format_type",
+      "kind": "text",
+      "label": "Format Type",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "format_type"
+    },
+    {
+      "editable": false,
+      "key": "sections_found",
+      "kind": "integer",
+      "label": "Sections Found",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "sections_found"
+    },
+    {
+      "editable": false,
+      "key": "incomplete",
+      "kind": "boolean",
+      "label": "Incomplete",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "incomplete"
+    },
+    {
+      "editable": false,
+      "key": "multiple_sds_checked",
+      "kind": "boolean",
+      "label": "Multiple sds checked",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "multiple_sds_checked"
+    },
+    {
+      "editable": false,
+      "key": "boundary_verdict",
+      "kind": "text",
+      "label": "Boundary verdict",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "boundary_verdict"
+    },
+    {
+      "editable": false,
+      "key": "boundary_details",
+      "kind": "text",
+      "label": "Boundary details",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "boundary_details"
+    },
+    {
+      "editable": false,
+      "key": "kit_id",
+      "kind": "text",
+      "label": "Kit ID",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "kit_id"
+    },
+    {
+      "editable": false,
+      "key": "kit_role",
+      "kind": "text",
+      "label": "Kit Role",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "kit_role"
+    },
+    {
+      "editable": false,
+      "key": "kit_cover_pages",
+      "kind": "list",
+      "label": "Kit cover pages",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "kit_cover_pages"
+    },
+    {
+      "editable": false,
+      "key": "case_type",
+      "kind": "text",
+      "label": "Case Type",
+      "main_column": true,
+      "mandatory": false,
+      "results_key": "case_type"
+    },
+    {
+      "editable": false,
+      "key": "doubts",
+      "kind": "list",
+      "label": "Model Notes",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "doubts"
+    },
+    {
+      "editable": false,
+      "key": "doubt_origins",
+      "kind": "list",
+      "label": "Doubt origins",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "doubt_origins"
+    },
+    {
+      "editable": false,
+      "key": "conversion_events",
+      "kind": "list",
+      "label": "Conversion events",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "conversion_events"
+    },
+    {
+      "editable": false,
+      "key": "status",
+      "kind": "text",
+      "label": "Status",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "status"
+    },
+    {
+      "editable": false,
+      "key": "review_reasons",
+      "kind": "list",
+      "label": "Review Reason",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "review_reasons"
+    },
+    {
+      "editable": false,
+      "key": "review_origins",
+      "kind": "list",
+      "label": "Review origins",
+      "main_column": false,
+      "mandatory": false,
+      "results_key": "review_origins"
+    }
+  ],
+  "finished_lifecycles": [
+    "Approved",
+    "Sent back",
+    "Left unresolved",
+    "Not an SDS",
+    "Exported"
+  ],
+  "lifecycle_roles": {
+    "approve": "Approved",
+    "exported": "Exported",
+    "non_sds": "Not an SDS",
+    "send_back": "Sent back",
+    "unresolved": "Left unresolved"
+  },
+  "lifecycle_values": [
+    "Not reviewed",
+    "In review",
+    "Approved",
+    "Sent back",
+    "Left unresolved",
+    "Not an SDS",
+    "Exported"
+  ],
+  "limits": {
+    "max_batch_bytes": 524288000,
+    "max_file_bytes": 52428800,
+    "max_files_per_batch": 200,
+    "max_list_file_bytes": 5242880,
+    "max_list_names": 500,
+    "max_pages_per_file": 30,
+    "max_zip_entries": 500,
+    "max_zip_file_bytes": 104857600,
+    "max_zip_uncompressed_bytes": 524288000
+  },
+  "reasons": [
+    {
+      "check": "boundary_excluded_pages_check",
+      "label": "Non-SDS pages excluded from file",
+      "mandatory": true
+    },
+    {
+      "check": "boundary_several_check",
+      "label": "Multiple SDS documents in one file",
+      "mandatory": true
+    },
+    {
+      "check": "boundary_unclear_check",
+      "label": "SDS boundaries in file are unclear",
+      "mandatory": true
+    },
+    {
+      "check": "brain_date_not_printed",
+      "label": "The date read is not the printed date",
+      "mandatory": true
+    },
+    {
+      "check": "brain_hidden_text",
+      "label": "Value is in text that cannot be seen",
+      "mandatory": true
+    },
+    {
+      "check": "brain_logo_read",
+      "label": "Company name read from a logo",
+      "mandatory": true
+    },
+    {
+      "check": "brain_low_confidence",
+      "label": "The agent is not highly confident of a value",
+      "mandatory": true
+    },
+    {
+      "check": "brain_model_doubt",
+      "label": "The agent flagged a doubt",
+      "mandatory": true
+    },
+    {
+      "check": "brain_model_review",
+      "label": "The agent asked for a person to check this record",
+      "mandatory": true
+    },
+    {
+      "check": "brain_no_evidence",
+      "label": "A value has no page, quote and printed text",
+      "mandatory": true
+    },
+    {
+      "check": "brain_not_in_quote",
+      "label": "Printed value is not in its quote",
+      "mandatory": true
+    },
+    {
+      "check": "brain_quote_not_found",
+      "label": "Quote not found on the page",
+      "mandatory": true
+    },
+    {
+      "check": "brain_scanned_page",
+      "label": "Scanned page read from its image",
+      "mandatory": true
+    },
+    {
+      "check": "brain_value_differs",
+      "label": "Value differs from the printed text",
+      "mandatory": true
+    },
+    {
+      "check": "budget_stop_check",
+      "label": "The work was not finished because of the spending limit",
+      "mandatory": true
+    },
+    {
+      "check": "extraction_stopped_check",
+      "label": "Extraction stopped or failed before a full record was read",
+      "mandatory": true
+    },
+    {
+      "check": "kit_component_check",
+      "label": "Kit component relationship needs review",
+      "mandatory": true
+    },
+    {
+      "check": "kit_possible_check",
+      "label": "Document may be a multi-part kit",
+      "mandatory": true
+    },
+    {
+      "check": "kit_record_check",
+      "label": "Derived kit summary record requires review",
+      "mandatory": true
+    },
+    {
+      "check": "kit_revision_date_check",
+      "label": "Kit revision date could not be resolved",
+      "mandatory": true
+    },
+    {
+      "check": "kit_title_check",
+      "label": "Kit title could not be confirmed",
+      "mandatory": true
+    },
+    {
+      "check": "near_duplicate_check",
+      "label": "File is a near-duplicate of another file in the run",
+      "mandatory": true
+    },
+    {
+      "check": "page_limit_exceeded",
+      "label": "File exceeds the maximum page limit",
+      "mandatory": true
+    },
+    {
+      "check": "pages_not_extracted_check",
+      "label": "Some pages were not extracted",
+      "mandatory": true
+    },
+    {
+      "check": "possible_repeat_check",
+      "label": "File may repeat an earlier file",
+      "mandatory": true
+    },
+    {
+      "check": "repeat_file_check",
+      "label": "File repeats an earlier file",
+      "mandatory": true
+    },
+    {
+      "check": "repeat_in_file_check",
+      "label": "The file prints the same SDS again",
+      "mandatory": true
+    }
+  ],
+  "run_statuses": [
+    {
+      "label": "Running",
+      "value": "running"
+    },
+    {
+      "label": "Finished",
+      "value": "finished"
+    },
+    {
+      "label": "Stopped",
+      "value": "stopped"
+    },
+    {
+      "label": "Failed",
+      "value": "failed"
+    },
+    {
+      "label": "Interrupted",
+      "value": "interrupted"
+    }
+  ],
+  "settings": {
+    "default_budget_usd": null,
+    "monthly_limit_configured": false,
+    "monthly_limit_usd": null
+  },
+  "system_statuses": [
+    {
+      "order": 0,
+      "tone": "ready",
+      "value": "Ready"
+    },
+    {
+      "order": 1,
+      "tone": "review",
+      "value": "Needs Review"
+    },
+    {
+      "order": 2,
+      "tone": "not_an_sds",
+      "value": "Not an SDS"
+    },
+    {
+      "order": 3,
+      "tone": "failed",
+      "value": "Failed"
+    }
+  ],
+  "unknown_reason_is_mandatory": true,
+  "uploads": {
+    "list_extensions": [
+      ".xlsx"
+    ],
+    "pdf_extensions": [
+      ".pdf"
+    ],
+    "zip_extensions": [
+      ".zip"
+    ]
+  }
+}

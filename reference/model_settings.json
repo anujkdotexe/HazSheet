@@ -1,0 +1,67 @@
+{
+  "description": "Per-profile and per-model hosted generation and HTTP 400 JSON-failure retry settings.",
+  "timeout": {
+    "base_seconds": 60.0,
+    "seconds_per_1k_chars": 3.0,
+    "max_seconds": 240.0,
+    "retry_multiplier": 1.5,
+    "retry_max_seconds": 300.0
+  },
+  "transient_retry": {
+    "max_retries": 3,
+    "wait_seconds": [2.0, 5.0, 10.0],
+    "cap_seconds": 30.0,
+    "status_codes": [500, 502, 503, 504],
+    "retry_after_status_codes": [503]
+  },
+  "default": {
+    "max_completion_tokens": 4096,
+    "truncated_retry_max_completion_tokens": 16384,
+    "probe_max_tokens": 700,
+    "initial": {
+      "temperature": 0
+    },
+    "retry": {
+      "temperature": 0.7
+    }
+  },
+  "profiles": {
+    "groq": {
+      "provider_name": "Groq",
+      "max_completion_tokens": 4096,
+      "truncated_retry_max_completion_tokens": 4096,
+      "initial": {
+        "temperature": 0
+      },
+      "retry": {
+        "temperature": 0.7,
+        "reasoning_effort": "none",
+        "presence_penalty": 1.5
+      }
+    },
+    "gemini": {
+      "provider_name": "Google",
+      "max_completion_tokens": 16384,
+      "truncated_retry_max_completion_tokens": 32768,
+      "initial": {
+        "temperature": 0
+      },
+      "retry": {
+        "temperature": 0.7
+      }
+    },
+    "groq_gptoss": {
+      "provider_name": "Groq",
+      "max_completion_tokens": 4096,
+      "truncated_retry_max_completion_tokens": 4096,
+      "probe_max_tokens": 4096,
+      "initial": {
+        "temperature": 0
+      },
+      "retry": {
+        "temperature": 0.7
+      }
+    }
+  },
+  "models": {}
+}

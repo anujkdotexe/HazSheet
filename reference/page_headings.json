@@ -1,0 +1,26 @@
+{
+  "section_heading_patterns": [
+    "(?i)^\\s*(?:section|sec\\.?|abschnitt|rubrique)\\s+(?P<num>1[0-6O]|[1-9])(?:\\s*[:.\\-\\u2013\\u2014]\\s*\\S.*|\\s*)$",
+    "^\\s*(?P<num>1[0-6]|[1-9])\\.\\s+[A-Z\\u00c0-\\u00d6\\u00d8-\\u00de][A-Z\\u00c0-\\u00d6\\u00d8-\\u00de0-9\\s,/\\-()&]{2,}$"
+  ],
+  "exposure_scenario_patterns": [
+    "(?i)^\\s*(?:(?:annex|appendix|attachment)(?:\\s+[A-Z0-9]+)?\\s*[:.\\-\\u2013\\u2014/,\\s]+)?(?:\\d+[.\\s:\\-\\u2013\\u2014]+)?exposure\\s+scenarios?\\b.*$",
+    "(?i)^\\s*section\\s+17\\s*[:.\\-\\u2013\\u2014]?\\s*exposure\\s+scenario\\b.*$"
+  ],
+  "exposure_scenario_negation_patterns": [
+    "(?i)^\\s*(?:(?:annex|appendix|attachment)(?:\\s+[A-Z0-9]+)?\\s*[:.\\-\\u2013\\u2014/,\\s]+)?(?:(?:section\\s+17|\\d+)[.\\s:\\-\\u2013\\u2014]+)?exposure\\s+scenarios?\\s*[:.\\-\\u2013\\u2014/]*\\s*(?:none|not\\s+applicable|n\\s*/\\s*a|not\\s+required|not\\s+available|no\\s+exposure\\s+scenarios?|without\\s+exposure\\s+scenarios?)[.\\s]*$",
+    "(?i)^\\s*(?:(?:annex|appendix|attachment)(?:\\s+[A-Z0-9]+)?\\s*[:.\\-\\u2013\\u2014/,\\s]+)?(?:(?:section\\s+17|\\d+)[.\\s:\\-\\u2013\\u2014]+)?(?:no|without)\\s+exposure\\s+scenarios?[.\\s]*$"
+  ],
+  "exposure_mention_patterns": [
+    "(?i)\\bexposure\\s+scenarios?\\b"
+  ],
+  "toc_heading_patterns": [
+    "(?i)^\\s*(?:(?:m?sds|safety\\s+data\\s+sheet)\\s+)?(?:table\\s+of\\s+contents|contents)\\s*$"
+  ],
+  "toc_line_patterns": [
+    "(?:\\.{3,}|\\u2026)\\s*\\d+\\s*$",
+    "\\s{2,}\\d{1,3}\\s*$",
+    "(?i)^\\s*(?:section|sec\\.?)\\s+(?:1[0-6]|[1-9])\\s*[:.\\-\\u2013\\u2014]?\\s+[A-Za-z][^\\n]*\\s+\\d{1,3}\\s*$",
+    "^\\s*(?:1[0-6]|[1-9])\\.\\s+[A-Z][^\\n]*\\s+\\d{1,3}\\s*$"
+  ]
+}

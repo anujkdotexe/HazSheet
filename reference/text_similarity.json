@@ -1,0 +1,6 @@
+{
+  "description": "Near-duplicate step 2 (possible repeat) word-shingle similarity settings.",
+  "shingle_words": 5,
+  "min_similarity": 0.97,
+  "min_words": 200
+}

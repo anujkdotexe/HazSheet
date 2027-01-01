@@ -1,0 +1,26 @@
+{
+  "months": {
+    "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3, "april": 4, "apr": 4, "may": 5,
+    "june": 6, "jun": 6, "july": 7, "jul": 7, "august": 8, "aug": 8, "september": 9, "sep": 9, "sept": 9,
+    "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12,
+    "januar": 1, "februar": 2, "märz": 3, "mai": 5, "juni": 6, "juli": 7, "oktober": 10, "dezember": 12,
+    "janvier": 1, "février": 2, "mars": 3, "avril": 4, "juin": 6, "juillet": 7, "août": 8, "septembre": 9,
+    "octobre": 10, "novembre": 11, "décembre": 12,
+    "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
+    "septiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12
+  },
+  "jurisdiction_names": {"eu": "Europe", "european union": "Europe", "usa": "United States", "us": "United States", "uk": "United Kingdom"},
+  "not_jurisdiction_evidence": [
+    "\\btel(ephone)?\\b", "\\bphone\\b", "\\bfax\\b", "\\bemergency\\b",
+    "\\b49\\s*CFR\\b", "\\bTDG\\b", "\\bDOT\\b", "\\bIMDG\\b", "\\bIATA\\b", "\\bADR\\b", "\\btransport\\b",
+    "\\bIARC\\b", "\\bNTP\\b", "\\bcarcinogen"
+  ],
+  "regulation_words": [
+    "\\bregulation", "\\bdirective\\b", "\\bact\\b", "\\bOSHA\\b", "\\bWHMIS\\b", "\\bREACH\\b", "\\bCLP\\b",
+    "\\bHazard Communication\\b", "\\bHazCom\\b", "\\(EC\\)", "29\\s*CFR"
+  ],
+  "print_date_words": ["\\bprint(ed|ing)?\\b"],
+  "revision_date_words": ["\\brevi", "\\brev\\b", "\\bissue", "\\bcreat", "\\bsupersed", "\\bupdated\\b", "\\bversion\\b"],
+  "sds_title_words": ["safety\\s+data\\s+sheet", "\\bMSDS\\b"],
+  "dgn_labels": ["\\bDGN\\b"]
+}

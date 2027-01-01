@@ -1,0 +1,6 @@
+{
+  "description": "How a run executes. parallel_files: how many files a hosted-model run reads at the same time (1 = one at a time; a local model always runs one at a time). Changing it does not change results, so saved results stay reusable. spend_hold_seconds: how long the estimate of a call in flight counts against the monthly limit for other runs, when the process that made it stopped without releasing it. max_run_minutes: a run that lasts longer stops before its next step; the files not reached are Not Done and resuming reads them.",
+  "parallel_files": 3,
+  "spend_hold_seconds": 900,
+  "max_run_minutes": 360
+}

@@ -1,0 +1,18 @@
+{
+  "runs": [
+    {
+      "batch_id": "batch_contract_1",
+      "budget_usd": null,
+      "created_at": "2026-12-18T12:00:00+00:00",
+      "file_count": 3,
+      "message": "Run completed.",
+      "model_name": "fake-model",
+      "needs_no_cap": true,
+      "run_id": "run_contract_1",
+      "spend_inr": "unknown",
+      "spend_usd": "unknown",
+      "status": "finished",
+      "updated_at": "2026-12-18T12:00:00+00:00"
+    }
+  ]
+}

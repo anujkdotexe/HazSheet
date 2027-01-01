@@ -1,0 +1,391 @@
+{
+  "allowed_transitions": [
+    "Approved",
+    "Left unresolved",
+    "Not an SDS",
+    "Sent back"
+  ],
+  "approve_blocked_reason": null,
+  "case_type": "Repeat",
+  "current_record": {
+    "boundary_details": null,
+    "boundary_verdict": null,
+    "case_type": "Repeat",
+    "container": "Single",
+    "conversion_events": [
+      {
+        "rule": "read_with",
+        "value": "brain-v0|"
+      },
+      {
+        "from": "alpha.pdf",
+        "rule": "reused_record"
+      }
+    ],
+    "doc_type": "SDS",
+    "doubt_origins": [
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Title",
+        "page": 1,
+        "reason": "Title: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Jurisdiction",
+        "page": 1,
+        "reason": "Jurisdiction: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Revision date",
+        "page": 1,
+        "reason": "Revision date: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Manufacturer",
+        "page": 1,
+        "reason": "Manufacturer: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Supplier",
+        "page": 1,
+        "reason": "Supplier: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Language",
+        "page": 1,
+        "reason": "Language: high confidence. labelled on the page"
+      },
+      {
+        "check": "repeat_file_check",
+        "field": "Document",
+        "mandatory": true,
+        "page": null,
+        "reason": "Same file as alpha.pdf: its rows were taken without reading it again"
+      },
+      {
+        "causes_review": false,
+        "check": "same_file",
+        "field": "File",
+        "page": null,
+        "reason": "Same file as alpha.pdf"
+      }
+    ],
+    "doubts": [
+      "Same file as alpha.pdf: its rows were taken without reading it again",
+      "Same file as alpha.pdf"
+    ],
+    "file_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "file_id": "file_contract_3",
+    "file_name": "alpha_dup.pdf",
+    "file_number": 3,
+    "format_type": "16-section",
+    "has_exposure_scenario": false,
+    "incomplete": false,
+    "jurisdiction": {
+      "as_written": "United States",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "OSHA 29 CFR 1910.1200 (United States)",
+      "value": "United States"
+    },
+    "jurisdiction_evidence": [],
+    "jurisdiction_source": "section15_or_top",
+    "kit_cover_pages": [],
+    "kit_id": null,
+    "kit_role": null,
+    "languages": [
+      {
+        "as_written": "English",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Language: English",
+        "value": "English"
+      }
+    ],
+    "manufacturers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "multiple_sds_checked": true,
+    "numbers": [],
+    "page_from": 1,
+    "page_to": 1,
+    "review_origins": [
+      {
+        "check": "repeat_file_check",
+        "field": "Document",
+        "mandatory": true,
+        "page": null,
+        "reason": "Same file as alpha.pdf: its rows were taken without reading it again"
+      }
+    ],
+    "review_reasons": [
+      "Same file as alpha.pdf: its rows were taken without reading it again"
+    ],
+    "revision_date": {
+      "as_written": "2026-01-15",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "Revision date: 2026-01-15",
+      "value": "01/15/2026"
+    },
+    "revision_date_kind": "revision",
+    "sds_identifiers": [],
+    "sections_found": 16,
+    "starting_page": null,
+    "status": "Needs Review",
+    "suppliers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "title": {
+      "as_written": "Alpha Product",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "Product name: Alpha Product",
+      "value": "Alpha Product"
+    },
+    "version_number": {
+      "as_written": null,
+      "basis": "explicit",
+      "page": null,
+      "quote": null,
+      "value": null
+    }
+  },
+  "events": [
+    {
+      "created_at": "2026-12-18T12:00:00+00:00",
+      "event_id": 5,
+      "event_type": "repeat_decision",
+      "field_name": "repeat_decision",
+      "new_value": "repeat",
+      "note": null,
+      "old_value": null,
+      "record_id": "rec_contract_3",
+      "run_id": "run_contract_1",
+      "undone": false,
+      "user_id": "owner"
+    }
+  ],
+  "file_id": "file_contract_3",
+  "file_name": "alpha_dup.pdf",
+  "flagged_checks": [
+    {
+      "check": "repeat_file_check",
+      "field": "Document",
+      "mandatory": true,
+      "page": null,
+      "reason": "Same file as alpha.pdf: its rows were taken without reading it again"
+    }
+  ],
+  "flagged_checks_note": "Only checks that flagged an issue are listed; unlisted checks are not shown as passed.",
+  "is_finished": false,
+  "is_read_only": false,
+  "is_repeat_candidate": true,
+  "last_note": null,
+  "lifecycle": "In review",
+  "original_record": {
+    "boundary_details": null,
+    "boundary_verdict": null,
+    "case_type": "Repeat",
+    "container": "Single",
+    "conversion_events": [
+      {
+        "rule": "read_with",
+        "value": "brain-v0|"
+      },
+      {
+        "from": "alpha.pdf",
+        "rule": "reused_record"
+      }
+    ],
+    "doc_type": "SDS",
+    "doubt_origins": [
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Title",
+        "page": 1,
+        "reason": "Title: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Jurisdiction",
+        "page": 1,
+        "reason": "Jurisdiction: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Revision date",
+        "page": 1,
+        "reason": "Revision date: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Manufacturer",
+        "page": 1,
+        "reason": "Manufacturer: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Supplier",
+        "page": 1,
+        "reason": "Supplier: high confidence. labelled on the page"
+      },
+      {
+        "causes_review": false,
+        "check": "brain_note",
+        "field": "Language",
+        "page": 1,
+        "reason": "Language: high confidence. labelled on the page"
+      },
+      {
+        "check": "repeat_file_check",
+        "field": "Document",
+        "mandatory": true,
+        "page": null,
+        "reason": "Same file as alpha.pdf: its rows were taken without reading it again"
+      },
+      {
+        "causes_review": false,
+        "check": "same_file",
+        "field": "File",
+        "page": null,
+        "reason": "Same file as alpha.pdf"
+      }
+    ],
+    "doubts": [
+      "Same file as alpha.pdf: its rows were taken without reading it again",
+      "Same file as alpha.pdf"
+    ],
+    "file_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "file_id": "file_contract_3",
+    "file_name": "alpha_dup.pdf",
+    "file_number": 3,
+    "format_type": "16-section",
+    "has_exposure_scenario": false,
+    "incomplete": false,
+    "jurisdiction": {
+      "as_written": "United States",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "OSHA 29 CFR 1910.1200 (United States)",
+      "value": "United States"
+    },
+    "jurisdiction_evidence": [],
+    "jurisdiction_source": "section15_or_top",
+    "kit_cover_pages": [],
+    "kit_id": null,
+    "kit_role": null,
+    "languages": [
+      {
+        "as_written": "English",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Language: English",
+        "value": "English"
+      }
+    ],
+    "manufacturers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "multiple_sds_checked": true,
+    "numbers": [],
+    "page_from": 1,
+    "page_to": 1,
+    "review_origins": [
+      {
+        "check": "repeat_file_check",
+        "field": "Document",
+        "mandatory": true,
+        "page": null,
+        "reason": "Same file as alpha.pdf: its rows were taken without reading it again"
+      }
+    ],
+    "review_reasons": [
+      "Same file as alpha.pdf: its rows were taken without reading it again"
+    ],
+    "revision_date": {
+      "as_written": "2026-01-15",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "Revision date: 2026-01-15",
+      "value": "01/15/2026"
+    },
+    "revision_date_kind": "revision",
+    "sds_identifiers": [],
+    "sections_found": 16,
+    "starting_page": null,
+    "status": "Needs Review",
+    "suppliers": [
+      {
+        "as_written": "Example Chem Ltd",
+        "basis": "explicit",
+        "page": 1,
+        "quote": "Supplier: Example Chem Ltd",
+        "value": "Example Chem Ltd"
+      }
+    ],
+    "title": {
+      "as_written": "Alpha Product",
+      "basis": "explicit",
+      "page": 1,
+      "quote": "Product name: Alpha Product",
+      "value": "Alpha Product"
+    },
+    "version_number": {
+      "as_written": null,
+      "basis": "explicit",
+      "page": null,
+      "quote": null,
+      "value": null
+    }
+  },
+  "page_from": 1,
+  "page_to": 1,
+  "record_id": "rec_contract_3",
+  "repeat_decision": "repeat",
+  "rerun_at": null,
+  "rerun_conflict": false,
+  "rerun_record": null,
+  "rerun_removed": false,
+  "run_id": "run_contract_1",
+  "system_status": "Needs Review",
+  "unit_key": "0000000000000000000000000000000000000000000000000000000000000000:dup:2",
+  "updated_at": "2026-12-18T12:00:00+00:00",
+  "updated_by": "owner",
+  "user_id": "owner",
+  "version": 2
+}

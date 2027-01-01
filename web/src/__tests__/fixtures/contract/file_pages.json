@@ -1,0 +1,14 @@
+{
+  "file_id": "file_contract_1",
+  "file_name": "alpha.pdf",
+  "page_count": 1,
+  "pages": [
+    {
+      "height": 841.89,
+      "kind": "text",
+      "page": 1,
+      "width": 595.28
+    }
+  ],
+  "run_id": "run_contract_1"
+}

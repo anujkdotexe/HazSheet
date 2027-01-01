@@ -1,0 +1,16 @@
+{
+  "description": "Limits of a public site (app/api/public.py). run_budget_usd and monthly_limit_usd apply to the server's own key; SDS_MONTHLY_LIMIT_USD overrides the monthly one.",
+  "max_files_per_run": 1,
+  "max_file_bytes": 2097152,
+  "max_pages_per_file": 5,
+  "runs_per_visitor_per_minute": 6,
+  "runs_per_visitor_per_day": 3,
+  "runs_per_day": 20,
+  "visitors_per_address_per_day": 10,
+  "visitors_per_day": 200,
+  "run_budget_usd": 0.25,
+  "monthly_limit_usd": 5.0,
+  "data_ttl_minutes": 60,
+  "model_base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "model_name": "gemini-3.8-flash"
+}

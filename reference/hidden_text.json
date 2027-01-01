@@ -1,0 +1,6 @@
+{
+  "description": "Text a person cannot see on the rendered page: unpainted (render mode 3), smaller than min_height_pt, or with no contrast where it sits (white on white, or covered). A value found in such text is held for review.",
+  "min_height_pt": 1.5,
+  "min_contrast": 40,
+  "render_scale": 2.0
+}

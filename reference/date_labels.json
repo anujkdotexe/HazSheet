@@ -1,0 +1,49 @@
+{
+  "description": "Date label patterns: regex fragments joined with | and wrapped in word boundaries. month_year_formats are Python strptime format patterns.",
+  "revision_patterns": [
+    "date\\s+of\\s+rev[il]s[il]on",
+    "date\\s+revised",
+    "rev[il]s[il]on\\s*date",
+    "rev[il]s[il]on(?=\\s*:)",
+    "rev\\.?\\s*date",
+    "revised(?:\\s+on)?"
+  ],
+  "issue_creation_patterns": [
+    "date\\s+of\\s+issue",
+    "issue\\s*date",
+    "issuing\\s*date",
+    "issued(?:\\s+on)?",
+    "date\\s+of\\s+creat[il]on",
+    "creat[il]on\\s*date",
+    "created(?:\\s+on)?",
+    "date\\s+of\\s+preparation",
+    "preparation\\s*date",
+    "date\\s+prepared",
+    "prepared\\s+on"
+  ],
+  "supersedes_patterns": [
+    "supersedes",
+    "superseded(?:\\s+date)?",
+    "replaces",
+    "replaced"
+  ],
+  "print_patterns": [
+    "print(?:ed)?(?:\\s+date)?",
+    "next\\s+review(?:\\s+date)?"
+  ],
+  "reviewed_patterns": [
+    "last\\s+reviewed",
+    "review(?:ed)?\\s*(?:on|date)"
+  ],
+  "month_year_formats": [
+    "%b %Y",
+    "%B %Y",
+    "%b, %Y",
+    "%B, %Y",
+    "%b-%Y",
+    "%B-%Y",
+    "%m/%Y",
+    "%m-%Y",
+    "%Y-%m"
+  ]
+}

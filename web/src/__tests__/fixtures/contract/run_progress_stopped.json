@@ -1,0 +1,40 @@
+{
+  "backup_key_used": {
+    "calls_after_switch": 2,
+    "reason": "TPD"
+  },
+  "batch_id": "batch_contract_1",
+  "budget_inr": null,
+  "budget_usd": null,
+  "created_at": "2026-12-18T12:00:00+00:00",
+  "files": [
+    {
+      "extraction_status": "Needs Review",
+      "file_id": "file_contract_1",
+      "name": "alpha.pdf",
+      "status": "finished"
+    },
+    {
+      "extraction_status": "Ready",
+      "file_id": "file_contract_2",
+      "name": "beta.pdf",
+      "status": "finished"
+    },
+    {
+      "extraction_status": "Needs Review",
+      "file_id": "file_contract_3",
+      "name": "alpha_dup.pdf",
+      "status": "finished"
+    }
+  ],
+  "files_to_send": 0,
+  "from_cache": true,
+  "message": "Run stopped by user.",
+  "model_name": "fake-model",
+  "needs_no_cap": true,
+  "run_id": "run_contract_1",
+  "spend_inr": "unknown",
+  "spend_usd": "unknown",
+  "status": "stopped",
+  "updated_at": "2026-12-18T12:00:00+00:00"
+}

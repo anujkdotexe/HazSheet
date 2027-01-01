@@ -1,0 +1,14 @@
+{
+  "call_count": 0,
+  "estimated_call_count": 0,
+  "estimated_share": 0.0,
+  "limit_inr": null,
+  "limit_usd": null,
+  "month": "2026-12",
+  "month_timezone": "local",
+  "note": "This is the tool's own estimate; your provider's bill is the reference.",
+  "recording_started_at": null,
+  "spend_inr": 0.0,
+  "spend_usd": 0.0,
+  "unknown_cost_call_count": 0
+}

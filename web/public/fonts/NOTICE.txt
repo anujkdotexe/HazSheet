@@ -1,0 +1,43 @@
+Bundled Local Fonts (Latin subset, WOFF2)
+========================================
+
+1. Red Hat Display
+   - Version: @fontsource/red-hat-display@5.3.1
+   - Source: https://fontsource.org/fonts/red-hat-display (npm @fontsource/red-hat-display)
+   - Licence: SIL Open Font License 1.1 (OFL-Red-Hat-Display.txt)
+   - Files:
+     - red-hat-display-latin-600-normal.woff2
+     - red-hat-display-latin-700-normal.woff2
+
+2. Commissioner
+   - Version: @fontsource/commissioner@5.3.1
+   - Source: https://fontsource.org/fonts/commissioner (npm @fontsource/commissioner)
+   - Licence: SIL Open Font License 1.1 (OFL-Commissioner.txt)
+   - Files:
+     - commissioner-latin-400-normal.woff2
+     - commissioner-latin-500-normal.woff2
+     - commissioner-latin-600-normal.woff2
+
+3. Spline Sans Mono
+   - Version: @fontsource/spline-sans-mono@5.3.1
+   - Source: https://fontsource.org/fonts/spline-sans-mono (npm @fontsource/spline-sans-mono)
+   - Licence: SIL Open Font License 1.1 (OFL-Spline-Sans-Mono.txt)
+   - Files:
+     - spline-sans-mono-latin-400-normal.woff2
+     - spline-sans-mono-latin-500-normal.woff2
+
+4. Plus Jakarta Sans
+   - Version: @fontsource/plus-jakarta-sans@5.3.1
+   - Source: https://fontsource.org/fonts/plus-jakarta-sans (npm @fontsource/plus-jakarta-sans)
+   - Licence: SIL Open Font License 1.1 (OFL-Plus-Jakarta-Sans.txt)
+   - Files:
+     - plus-jakarta-sans-latin-600-normal.woff2
+     - plus-jakarta-sans-latin-700-normal.woff2
+
+5. Instrument Sans
+   - Version: @fontsource/instrument-sans@5.3.1
+   - Source: https://fontsource.org/fonts/instrument-sans (npm @fontsource/instrument-sans)
+   - Licence: SIL Open Font License 1.1 (OFL-Instrument-Sans.txt)
+   - Files:
+     - instrument-sans-latin-400-normal.woff2
+     - instrument-sans-latin-600-normal.woff2

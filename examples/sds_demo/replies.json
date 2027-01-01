@@ -1,0 +1,105 @@
+[
+ {
+  "tool": "search_text",
+  "reason": "scripted step: find the date line",
+  "query": "Revision date"
+ },
+ {
+  "tool": "get_pages",
+  "reason": "scripted step",
+  "pages": [
+   1
+  ]
+ },
+ {
+  "tool": "submit",
+  "reason": "scripted submit",
+  "record": {
+   "doc_type": "SDS",
+   "title": {
+    "value": "Demo Gloss",
+    "as_written": "Demo Gloss",
+    "page": 1,
+    "quote": "Product name: Demo Gloss",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "manufacturers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "suppliers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "company_from_logo": false,
+   "languages": [
+    {
+     "value": "English",
+     "as_written": "English",
+     "page": 1,
+     "quote": null,
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "jurisdiction": {
+    "value": "United States",
+    "as_written": "United States",
+    "page": 1,
+    "quote": "This sheet follows the United States OSHA Hazard Communication Standard.",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "jurisdiction_source": "stated",
+   "revision_date": {
+    "value": "01/25/2024",
+    "as_written": "25 January 2024",
+    "page": 1,
+    "quote": "Revision date: 25 January 2024",
+    "reason": "labelled on the page",
+    "confidence": "high",
+    "day": 25,
+    "month": 1,
+    "year": 2024
+   },
+   "revision_date_kind": "revision",
+   "version_number": {
+    "value": null,
+    "as_written": null,
+    "page": null,
+    "quote": null,
+    "reason": null,
+    "confidence": "high"
+   },
+   "numbers": [],
+   "sds_identifiers": [],
+   "container": "Single",
+   "has_exposure_scenario": false,
+   "starting_page": null,
+   "format_type": "16-section",
+   "sections_found": 16,
+   "incomplete": false,
+   "several_sds": false,
+   "this_sds": null,
+   "other_sds": [],
+   "case_type": null,
+   "doubts": [],
+   "status": "Ready",
+   "review_reason": null,
+   "hint_answers": []
+  }
+ }
+]

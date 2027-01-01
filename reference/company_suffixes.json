@@ -1,0 +1,9 @@
+{
+  "description": "Legal-form words ignored when two company names are compared (company_names.py). Lower case, one word each.",
+  "suffixes": [
+    "ltd", "limited", "plc", "llc", "llp", "lp", "inc", "incorporated", "corp", "corporation", "co", "company",
+    "gmbh", "mbh", "ag", "kg", "ug", "se", "sa", "sas", "sarl", "srl", "spa", "nv", "bv", "ab", "as", "oy", "aps",
+    "pty", "pvt", "bhd", "kk", "sl", "sro", "zoo"
+  ],
+  "min_contained_chars": 6
+}

@@ -1,0 +1,10 @@
+ACME TOOLS LTD
+Invoice No: INV-0042
+Date: 3 March 2026
+
+Drill bits        12.00
+Sandpaper          3.50
+
+Subtotal          15.50
+VAT 20%            3.10
+Total due         18.60 GBP

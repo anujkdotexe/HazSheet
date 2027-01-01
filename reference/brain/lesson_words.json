@@ -1,0 +1,22 @@
+{
+  "description": "Words a lesson may use even when a value of the record contains them. Anything else from a value, or a capitalised word not listed, is refused. Lower case.",
+  "words": [
+    "a", "an", "and", "any", "are", "as", "at", "be", "before", "beside", "both", "but", "by", "can", "check", "compare",
+    "confirm", "do", "does", "each", "if", "in", "is", "it", "its", "look", "may", "more", "never", "no", "not", "of",
+    "on", "one", "only", "or", "other", "read", "see", "take", "than", "that", "the", "then", "there", "this", "to",
+    "two", "under", "use", "usually", "was", "when", "where", "whether", "which", "with", "without", "after", "also",
+    "another", "first", "look", "find", "treat", "prefer", "several", "same", "shown", "printed", "labelled", "label",
+    "page", "pages", "header", "footer", "cover", "table", "column", "row", "line", "heading", "title", "name", "names",
+    "value", "field", "record", "review", "ready", "needs", "evidence", "quote", "image", "text", "logo", "address",
+    "section", "sections", "sheet", "sheets", "data", "safety", "material", "sds", "msds", "tds", "pds", "document",
+    "product", "products", "kit", "part", "parts", "component", "components", "number", "numbers", "code", "codes",
+    "mfr", "alias", "identifier", "identification", "version", "revision", "revised", "rev", "date", "dates", "issue",
+    "issued", "created", "creation", "supersedes", "reviewed", "print", "month", "day", "year", "manufacturer",
+    "manufacturers", "supplier", "suppliers", "distributor", "importer", "company", "companies", "emergency", "phone",
+    "telephone", "jurisdiction", "country", "region", "regulation", "regulations", "regulatory", "transport",
+    "language", "languages", "cas", "ec", "un", "ufi", "dgn", "cfr", "osha", "reach", "clp", "ghs", "whmis",
+    "exposure", "scenario", "container", "single", "type", "format", "older", "incomplete",
+    "chemical", "chemicals", "industries", "industry", "group", "international", "products", "solutions", "services",
+    "supply", "test", "demo", "for", "from", "use", "used", "uses", "general", "purpose", "grade", "type", "series"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "active_model_name": "qwen/qwen3.8-27b",
+  "available_profiles": [
+    {
+      "configured": true,
+      "has_pricing": false,
+      "model_name": "qwen/qwen3.8-27b",
+      "pricing_warning": "Model 'qwen/qwen3.8-27b' has no listed price in reference/pricing.json; a per-run budget cannot be enforced.",
+      "profile": "groq"
+    },
+    {
+      "configured": true,
+      "has_pricing": true,
+      "model_name": "gemini-3.8-flash",
+      "pricing_warning": null,
+      "profile": "gemini"
+    },
+    {
+      "configured": true,
+      "has_pricing": false,
+      "model_name": "openai/gpt-oss-120b",
+      "pricing_warning": "Model 'openai/gpt-oss-120b' has no listed price in reference/pricing.json; a per-run budget cannot be enforced.",
+      "profile": "groq_gptoss"
+    }
+  ],
+  "capped_by_env": false,
+  "default_profile": "groq",
+  "default_run_budget_usd": null,
+  "display": {
+    "high_contrast": false,
+    "text_size": "small",
+    "theme": "light"
+  },
+  "env_monthly_limit_usd": null,
+  "has_pricing": false,
+  "model_profile": null,
+  "monthly_limit_note": null,
+  "monthly_limit_usd": null,
+  "pricing_warning": "Model 'qwen/qwen3.8-27b' has no listed price in reference/pricing.json; a per-run budget cannot be enforced.",
+  "stored_monthly_limit_usd": null
+}

@@ -1,0 +1,22 @@
+{
+  "model_name_patterns": [
+    "(?i)\\bgemini-\\d+(?:\\.\\d+)?(?:-[a-z0-9-]+)*",
+    "(?i)\\bgpt-\\d+(?:\\.[a-z0-9-]+)*",
+    "(?i)\\bgpt-oss(?:-[a-z0-9-]+)*",
+    "(?i)\\bclaude-(?:\\d+|opus|sonnet|haiku)(?:-[a-z0-9.-]+)*",
+    "(?i)\\bqwen\\d+(?:\\.\\d+)?(?:[:a-z0-9.-]+)*",
+    "(?i)\\bllama-?\\d+(?:\\.\\d+)?(?:-[a-z0-9-]+)*",
+    "(?i)\\bmistral-(?:large|medium|small|nemo|\\d+)(?:-[a-z0-9-]+)*",
+    "(?i)\\bdeepseek-(?:chat|reasoner|r\\d+|v\\d+)(?:-[a-z0-9-]+)*"
+  ],
+  "key_patterns": [
+    "\\bAIza[0-9A-Za-z_-]{16,}",
+    "\\bsk-proj-[A-Za-z0-9_-]{16,}",
+    "\\bsk-ant-[A-Za-z0-9_-]{16,}",
+    "\\bsk-[A-Za-z0-9]{20,}",
+    "\\bgsk_[A-Za-z0-9]{20,}",
+    "\\bxai-[A-Za-z0-9]{20,}",
+    "\\bhf_[A-Za-z0-9]{20,}",
+    "\\bAKIA[0-9A-Z]{16}\\b"
+  ]
+}

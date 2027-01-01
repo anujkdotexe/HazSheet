@@ -1,0 +1,19 @@
+{
+  "description": "Case memory lesson store limits and defaults.",
+  "max_lessons_per_record": 3,
+  "max_what_to_do_chars": 300,
+  "max_example_chars": 200,
+  "max_trace_chars": 300,
+  "max_scope_chars": 100,
+  "fields_without_quote_check": [
+    "container",
+    "doc_type",
+    "format_type",
+    "has_exposure_scenario",
+    "incomplete",
+    "revision_date_kind",
+    "sections_found",
+    "starting_page",
+    "doubts"
+  ]
+}

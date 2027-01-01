@@ -1,0 +1,36 @@
+{
+  "description": "Made-up seed of the mock archive. Every company, address, number and product is invented.",
+  "companies": [
+    {"company_id": "C-0001", "name": "Harbour Test Adhesives Ltd", "website": "harbour-adhesives.example",
+     "email_domains": ["harbour-adhesives.example"], "phones": ["+44 1000 555010"],
+     "addresses": [{"street": "4 Sample Wharf", "city": "Testford", "postcode": "TF4 2ZZ", "country": "United Kingdom"}]},
+    {"company_id": "C-0002", "name": "Harbour Test Adhesives Pty", "website": "harbour-adhesives-au.example",
+     "email_domains": ["harbour-adhesives-au.example"], "phones": ["+61 2 5550 0199"],
+     "addresses": [{"street": "88 Fixture Road", "city": "Mockville", "postcode": "2999", "country": "Australia"}]},
+    {"company_id": "C-0003", "name": "Bluefin Sample Chemicals GmbH", "website": "bluefin-sample.example",
+     "email_domains": ["bluefin-sample.example"], "phones": ["+49 30 5550 1234"],
+     "addresses": [{"street": "Musterweg 12", "city": "Beispielstadt", "postcode": "99111", "country": "Germany"}]},
+    {"company_id": "C-0004", "name": "Bluefin Sample Chemicals GmbH", "website": "bluefin-sample.example",
+     "email_domains": ["bluefin-sample.example"], "phones": ["+49 40 5550 9876"],
+     "addresses": [{"street": "Probeallee 7", "city": "Nordhafen", "postcode": "88222", "country": "Germany"}]},
+    {"company_id": "C-0005", "name": "Northwind Demo Coatings Inc", "website": "northwind-demo.example",
+     "email_domains": ["northwind-demo.example"], "phones": ["+1 555 010 4420"],
+     "addresses": [{"street": "300 Placeholder Avenue", "city": "Sampleton", "postcode": "00420", "country": "United States"}]}
+  ],
+  "products": [
+    {"product_id": "P-0001", "name": "Harbour Bond 200", "article_numbers": ["HB-200"], "company_ids": ["C-0001"]},
+    {"product_id": "P-0002", "name": "Bluefin Degreaser", "article_numbers": ["BF-4410"], "company_ids": ["C-0003"]},
+    {"product_id": "P-0003", "name": "Northwind Primer Grey", "article_numbers": ["NW-77"], "company_ids": ["C-0005"]}
+  ],
+  "documents": [
+    {"document_id": "D-0001", "product_id": "P-0001", "sds_numbers": ["SDS-1001"], "jurisdiction": "United Kingdom",
+     "language": "English",
+     "revisions": [{"revision_date": "03/01/2020", "version": "2.0", "file_name": "harbour_bond_200.pdf"}]},
+    {"document_id": "D-0002", "product_id": "P-0002", "sds_numbers": [], "jurisdiction": "Germany",
+     "language": "English",
+     "revisions": [{"revision_date": "06/15/2012", "version": "1", "file_name": "bluefin_degreaser.pdf"}]},
+    {"document_id": "D-0003", "product_id": "P-0003", "sds_numbers": ["SDS-3050"], "jurisdiction": "United States",
+     "language": "English",
+     "revisions": [{"revision_date": "09/30/2023", "version": "4", "file_name": "northwind_primer_grey.pdf"}]}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "limit": 50,
+  "offset": 0,
+  "rows": [
+    {
+      "doc_type": "SDS",
+      "file_id": "file_contract_3",
+      "file_name": "alpha_dup.pdf",
+      "lifecycle": "In review",
+      "manufacturer": "Example Chem Ltd",
+      "page_from": 1,
+      "page_to": 1,
+      "reason_count": 1,
+      "record_id": "rec_contract_3",
+      "run_created_at": "2026-12-18T12:00:00+00:00",
+      "run_id": "run_contract_1",
+      "run_status": "finished",
+      "supplier": "Example Chem Ltd",
+      "system_status": "Needs Review",
+      "title": "Alpha Product",
+      "updated_at": "2026-12-18T12:00:00+00:00"
+    },
+    {
+      "doc_type": "SDS",
+      "file_id": "file_contract_1",
+      "file_name": "alpha.pdf",
+      "lifecycle": "Exported",
+      "manufacturer": "Example Chem Ltd",
+      "page_from": 1,
+      "page_to": 1,
+      "reason_count": 0,
+      "record_id": "rec_contract_1",
+      "run_created_at": "2026-12-18T12:00:00+00:00",
+      "run_id": "run_contract_1",
+      "run_status": "finished",
+      "supplier": "Example Chem Ltd",
+      "system_status": "Ready",
+      "title": "Alpha Product",
+      "updated_at": "2026-12-18T12:00:00+00:00"
+    }
+  ],
+  "total": 2
+}

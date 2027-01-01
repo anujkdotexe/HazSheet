@@ -1,0 +1,9 @@
+{
+  "comment": "Jurisdictions whose sheets write numeric dates month first or day first. A country in neither list (and a region such as Europe) gives no clue.",
+  "month_first_jurisdictions": ["united states"],
+  "day_first_jurisdictions": [
+    "united kingdom", "ireland", "germany", "france", "italy", "spain", "portugal", "netherlands",
+    "belgium", "austria", "switzerland", "poland", "denmark", "norway", "finland", "greece", "australia",
+    "new zealand", "india", "brazil", "russia", "turkey"
+  ]
+}

@@ -1,0 +1,47 @@
+[project]
+name = "hazsheet"
+version = "0.1.0"
+description = "HazSheet: safety data sheet extraction with checked quotes"
+requires-python = "==3.13.*"
+dependencies = [
+    "pypdfium2==5.15.2",
+    "pillow==13.0.0",
+    "openpyxl==3.1.5",
+    "lingua-language-detector==2.2.0",
+    # Transitive dependencies pinned to installed versions
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "et_xmlfile==2.0.0",
+    "idna==3.21",
+    "requests==2.34.2",
+    "urllib3==2.8.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "reportlab==5.1.3",
+    "httpx==0.29.0",
+    # Transitive test dependencies pinned to installed versions
+    "httpcore==1.0.9",
+]
+app = [
+    "fastapi==0.168.0",
+    "python-multipart==0.0.34",
+    "uvicorn==0.56.0",
+    # Transitive app dependencies pinned to installed versions
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "click==8.5.1",
+    "h11==0.16.0",
+    "opentelemetry-api==1.46.1",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "starlette==1.10.0",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+]
+
+[tool.ruff]
+# Pin the minor series so default rules match 0.16.x across machines.
+required-version = ">=0.16,<0.17"

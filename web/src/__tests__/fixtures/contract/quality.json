@@ -1,0 +1,25 @@
+{
+  "approved_with_edit_count": 0,
+  "approved_without_edit_count": 1,
+  "edited_records_count": 0,
+  "lifecycle_counts": {
+    "Approved": 0,
+    "Exported": 1,
+    "In review": 1,
+    "Left unresolved": 0,
+    "Not an SDS": 0,
+    "Not reviewed": 1,
+    "Sent back": 0
+  },
+  "min_records_for_summary": 5,
+  "not_enough_data": true,
+  "period": "30d",
+  "sent_back_count": 0,
+  "status_counts": {
+    "Failed": 0,
+    "Needs Review": 1,
+    "Not an SDS": 0,
+    "Ready": 2
+  },
+  "total_records": 3
+}

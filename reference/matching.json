@@ -1,0 +1,7 @@
+{
+  "description": "Comparing a record with the archive (sds_core/matching). The agent decides; these are facts it is given and limits code keeps.",
+  "text_pages": 2,
+  "budget_usd": 0.25,
+  "shared_archive": true,
+  "size_code_rules": []
+}

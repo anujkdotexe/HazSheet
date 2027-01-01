@@ -1,0 +1,20 @@
+{
+  "description": "Finds a value that shares a line with a label across a wide gap while another column competes. Distances are multiples of the median word height. ignored_line_patterns: a lone short line under a label that is a numbered heading or a page counter is never read as that label's value (each pattern is matched against the whole line).",
+  "wide_gap_ratio": 1.5,
+  "max_vertical_ratio": 4.0,
+  "aligned_ratio": 1.0,
+  "max_value_chars": 40,
+  "max_label_chars": 30,
+  "structure_mode": "crossed",
+  "same_step_ratio": 0.75,
+  "hanging_indent_ratio": 1.8,
+  "beside_gap_ratio": 6.0,
+  "label_endings": [":", "："],
+  "ignored_line_patterns": [
+    "^\\d{1,2}\\.\\d{1,2}(?:\\.\\d{1,2})?\\.?\\s+[A-ZÀ-ÖØ-Þ]",
+    "^\\d{1,2}\\.\\s+[A-ZÀ-ÖØ-Þ]",
+    "(?i)^(?:section|sec\\.?)\\s+\\d{1,2}\\b",
+    "(?i)^(?:page\\s+)?\\d{1,3}\\s*(?:of|/)\\s*\\d{1,3}$",
+    "(?i)^page\\s+\\d{1,3}$"
+  ]
+}

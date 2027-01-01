@@ -1,0 +1,28 @@
+{
+  "description": "Settings and thresholds for the whole-document language detector.",
+  "use_all_languages": true,
+  "candidate_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "German",
+    "Italian",
+    "Portuguese",
+    "Dutch",
+    "Polish",
+    "Japanese",
+    "Chinese",
+    "Korean"
+  ],
+  "min_line_alpha_words": 2,
+  "min_line_alpha_ratio": 0.4,
+  "min_page_usable_chars": 25,
+  "min_doc_usable_chars": 40,
+  "min_confidence": 0.65,
+  "same_script_line_min_confidence": 0.85,
+  "multi_language_page_min_chars": 60,
+  "second_language_min_share": 0.15,
+  "second_language_min_chars": 150,
+  "second_language_majority_share": 0.25,
+  "second_language_majority_min_chars": 60
+}

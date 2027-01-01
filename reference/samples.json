@@ -1,0 +1,9 @@
+{
+  "description": "Made-up sample files (app/api/samples.py). seconds_per_step is a chosen delay for the replay, not a measured model time.",
+  "seconds_per_step": 5,
+  "samples": [
+    {"id": "clean", "title": "A clean sheet", "description": "One product, everything printed once.", "file_name": "demo_gloss.pdf", "folder": "examples/sds_demo"},
+    {"id": "review", "title": "A sheet that needs review", "description": "Two product codes disagree, so a person decides.", "file_name": "demo_cleaner.pdf", "folder": "examples/samples/review"},
+    {"id": "kit", "title": "A two part kit", "description": "A cover page and two sheets in one file.", "file_name": "demo_repair_kit.pdf", "folder": "examples/samples/kit"}
+  ]
+}

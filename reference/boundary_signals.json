@@ -1,0 +1,74 @@
+{
+  "description": "Section headings, and the labelled values the repeat guard compares (sds_core/runtime/repeats/identity.py).",
+  "extra_section_1_patterns": [
+    "(?i)^\\s*(?:secci.{1,2}n|rubrique|abschnitt|sezione|se.{1,2}.{1,2}o)\\s*1\\b",
+    "(?i)^\\s*(?:section|sec\\.?)?\\s*1[.:\\-\\s]+(?:identificaci.{1,2}n|identification|bezeichnung|identificazione|identifica.{1,2}.{1,2}o)\\b"
+  ],
+  "product_label_patterns": [
+    "(?i)^\\s*(?:product\\s+name|trade\\s+name|product\\s+identifier|material\\s+name|substance\\s+name)\\s*[:\\-]\\s*(?P<val>\\S.*)$"
+  ],
+  "identifier_label_patterns": [
+    "(?i)^\\s*(?:(?:m?sds|sds|document|doc)\\s*(?:no\\.?|num(?:ber)?|id|#)|part\\s*(?:no\\.?|number)|product\\s+code|catalogue\\s+(?:no\\.?|number)|catalog\\s+(?:no\\.?|number))\\s*[:\\-]\\s*(?P<val>\\S.*)$"
+  ],
+  "revision_label_patterns": [
+    "(?i)^\\s*(?:revision\\s*date|date\\s+of\\s+revision|rev\\.?\\s*date|issue\\s*date|preparation\\s*date|date\\s+of\\s+preparation)\\s*[:\\-]\\s*(?P<val>\\S.*)$"
+  ],
+  "version_label_patterns": [
+    "(?i)^\\s*(?:version|ver\\.?|revision\\s*(?:no\\.?|number))\\s*[:\\-]\\s*(?P<val>\\S.*)$"
+  ],
+  "company_label_patterns": [
+    "(?i)^\\s*(?P<role>manufacturer|supplier|company|prepared\\s+by|distributed\\s+by)\\s*[:\\-]\\s*(?P<val>\\S.*)$"
+  ],
+  "whole_sds_page": {
+    "section_titles": {
+      "1": "product|identification|trade\\s+name|chemical\\s+product",
+      "2": "hazard|composition",
+      "3": "composition|hazard",
+      "4": "first[\\s-]*aid",
+      "5": "fire",
+      "6": "accidental",
+      "7": "handling",
+      "8": "exposure|personal\\s+protecti",
+      "9": "physical",
+      "10": "stability",
+      "11": "toxicolog",
+      "12": "ecolog",
+      "13": "disposal|advice\\s+on\\s+disposal",
+      "14": "transport",
+      "15": "regulat",
+      "16": "other"
+    }
+  },
+  "unpunctuated_section_heading": {
+    "description": "A heading 'SECTION n Title' with no punctuation after the number counts only when the words after the number start with that section's own vocabulary (whole_sds_page.section_titles). The line must be a short title (no sentence punctuation), and a page that lists more than max_headings_per_page such headings is a contents list, not headings.",
+    "prefix_pattern": "(?:SECTION|Section|SEC\\.?|Sec\\.?)",
+    "max_title_chars": 80,
+    "max_headings_per_page": 8
+  },
+  "numbered_caps_final_stop_heading": {
+    "description": "A heading 'N. ALL-CAPS TITLE.' with ONE optional final full stop counts only when the title words start with that section's own vocabulary (whole_sds_page.section_titles). title_chars is the regex character class body allowed in the title (capitals, digits, spaces and a few separators, never a full stop); max_title_chars bounds the title. The contents-page guards of unpunctuated_section_heading apply (contents heading, more than max_headings_per_page, contents-line patterns).",
+    "title_chars": "A-Z0-9\\s,/\\-()&",
+    "max_title_chars": 100
+  },
+  "standard_section_headings": {
+    "description": "Strict standard-title numbered headings ('n. Title', 'n Title', 'n.Title', never 'n.n') in any letter case without SECTION. Optional '(...)' or '/ ...' tail only, no sentence punctuation, one final full stop only when all capitals.",
+    "titles": {
+      "1": "(?:chemical\\s+)?product(?:\\s+and\\s+company)?\\s+identification|identification\\s+of\\s+(?:the\\s+)?(?:substance|mixture|product|material|preparation)(?:\\s*(?:/|or)\\s*(?:mixture|preparation))?(?:\\s+and\\s+(?:of\\s+)?(?:the\\s+)?company(?:\\s*(?:/|and)\\s*undertaking)?)?|identification",
+      "2": "hazard(?:s|\\(s\\))?\\s+identification|hazard\\s+summary",
+      "3": "composition\\s*(?:(?:/|,?\\s+)\\s*information\\s+on\\s+ingredients|\\s+and\\s+components\\s+information)|hazard(?:s|\\(s\\))?\\s+identification|hazard\\s+summary",
+      "4": "(?:emergency\\s+)?first[\\s-]+aid\\s+(?:measures|procedures)",
+      "5": "fire[\\s-]*fighting\\s+measures",
+      "6": "accidental\\s+release(?:\\s*/\\s*spill)?\\s+measures",
+      "7": "(?:precautions\\s+for\\s+)?handling\\s+and\\s+storage",
+      "8": "exposure\\s+controls(?:\\s*/\\s*personal\\s+protection)?",
+      "9": "physical\\s+and\\s+chemical\\s+(?:properties|characteristics)",
+      "10": "stability\\s+and\\s+reactivity",
+      "11": "toxicological\\s+information",
+      "12": "ecological\\s+information",
+      "13": "(?:advice\\s+on\\s+)?disposal(?:\\s+(?:considerations|information))?",
+      "14": "transport(?:ation)?\\s+information",
+      "15": "regulatory\\s+information",
+      "16": "other\\s+information"
+    }
+  }
+}

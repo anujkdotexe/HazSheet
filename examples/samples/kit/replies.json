@@ -1,0 +1,323 @@
+[
+ {
+  "tool": "get_pages",
+  "reason": "read the cover and the parts",
+  "pages": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "tool": "split_kit",
+  "reason": "two parts of one kit",
+  "parts": [
+   {
+    "page_from": 2,
+    "page_to": 2
+   },
+   {
+    "page_from": 3,
+    "page_to": 3
+   }
+  ]
+ },
+ {
+  "tool": "submit",
+  "reason": "the pages settle it",
+  "notes": null,
+  "record": {
+   "doc_type": "SDS",
+   "title": {
+    "value": "Demo Repair Kit",
+    "as_written": "Demo Repair Kit",
+    "page": 1,
+    "quote": "Demo Repair Kit",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "manufacturers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "suppliers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "company_from_logo": false,
+   "languages": [
+    {
+     "value": "English",
+     "as_written": "English",
+     "page": null,
+     "quote": null,
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "jurisdiction": {
+    "value": "United States",
+    "as_written": "United States",
+    "page": 2,
+    "quote": "This sheet follows the United States OSHA Hazard Communication Standard.",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "jurisdiction_source": "stated",
+   "revision_date": {
+    "value": "03/17/2025",
+    "as_written": "17 March 2025",
+    "page": 3,
+    "quote": "Revision date: 17 March 2025",
+    "reason": "labelled on the page",
+    "confidence": "high",
+    "day": 17,
+    "month": 3,
+    "year": 2025
+   },
+   "revision_date_kind": "revision",
+   "version_number": {
+    "value": null,
+    "as_written": null,
+    "page": null,
+    "quote": null,
+    "reason": null,
+    "confidence": "high"
+   },
+   "numbers": [],
+   "sds_identifiers": [],
+   "container": "Kit",
+   "has_exposure_scenario": null,
+   "starting_page": null,
+   "format_type": null,
+   "sections_found": 16,
+   "incomplete": null,
+   "several_sds": false,
+   "this_sds": null,
+   "other_sds": [],
+   "doubts": [
+    "A kit record needs a person"
+   ],
+   "status": "Needs Review",
+   "review_reason": "A kit record needs a person"
+  }
+ },
+ {
+  "tool": "submit",
+  "reason": "the pages settle it",
+  "notes": null,
+  "record": {
+   "doc_type": "SDS",
+   "title": {
+    "value": "Demo Repair Part A",
+    "as_written": "Demo Repair Part A",
+    "page": 1,
+    "quote": "Product name: Demo Repair Part A",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "manufacturers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "suppliers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "company_from_logo": false,
+   "languages": [
+    {
+     "value": "English",
+     "as_written": "English",
+     "page": null,
+     "quote": null,
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "jurisdiction": {
+    "value": "United States",
+    "as_written": "United States",
+    "page": 1,
+    "quote": "This sheet follows the United States OSHA Hazard Communication Standard.",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "jurisdiction_source": "stated",
+   "revision_date": {
+    "value": "01/25/2025",
+    "as_written": "25 January 2025",
+    "page": 1,
+    "quote": "Revision date: 25 January 2025",
+    "reason": "labelled on the page",
+    "confidence": "high",
+    "day": 25,
+    "month": 1,
+    "year": 2025
+   },
+   "revision_date_kind": "revision",
+   "version_number": {
+    "value": null,
+    "as_written": null,
+    "page": null,
+    "quote": null,
+    "reason": null,
+    "confidence": "high"
+   },
+   "numbers": [
+    {
+     "type": "Mfr Part Number",
+     "value": {
+      "value": "QK-1A",
+      "as_written": "QK-1A",
+      "page": 1,
+      "quote": "Product code: QK-1A",
+      "reason": "labelled on the page",
+      "confidence": "high"
+     },
+     "label": "Product code"
+    }
+   ],
+   "sds_identifiers": [],
+   "container": "Single",
+   "has_exposure_scenario": false,
+   "starting_page": null,
+   "format_type": "16-section",
+   "sections_found": 16,
+   "incomplete": false,
+   "several_sds": false,
+   "this_sds": null,
+   "other_sds": [],
+   "doubts": [],
+   "status": "Ready",
+   "review_reason": null
+  }
+ },
+ {
+  "tool": "submit",
+  "reason": "the pages settle it",
+  "notes": null,
+  "record": {
+   "doc_type": "SDS",
+   "title": {
+    "value": "Demo Repair Part B",
+    "as_written": "Demo Repair Part B",
+    "page": 1,
+    "quote": "Product name: Demo Repair Part B",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "manufacturers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "suppliers": [
+    {
+     "value": "Quillon Demo Coatings Ltd",
+     "as_written": "Quillon Demo Coatings Ltd",
+     "page": 1,
+     "quote": "Supplier: Quillon Demo Coatings Ltd",
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "company_from_logo": false,
+   "languages": [
+    {
+     "value": "English",
+     "as_written": "English",
+     "page": null,
+     "quote": null,
+     "reason": "labelled on the page",
+     "confidence": "high"
+    }
+   ],
+   "jurisdiction": {
+    "value": "United States",
+    "as_written": "United States",
+    "page": 1,
+    "quote": "This sheet follows the United States OSHA Hazard Communication Standard.",
+    "reason": "labelled on the page",
+    "confidence": "high"
+   },
+   "jurisdiction_source": "stated",
+   "revision_date": {
+    "value": "03/17/2025",
+    "as_written": "17 March 2025",
+    "page": 1,
+    "quote": "Revision date: 17 March 2025",
+    "reason": "labelled on the page",
+    "confidence": "high",
+    "day": 17,
+    "month": 3,
+    "year": 2025
+   },
+   "revision_date_kind": "revision",
+   "version_number": {
+    "value": null,
+    "as_written": null,
+    "page": null,
+    "quote": null,
+    "reason": null,
+    "confidence": "high"
+   },
+   "numbers": [
+    {
+     "type": "Mfr Part Number",
+     "value": {
+      "value": "QK-1B",
+      "as_written": "QK-1B",
+      "page": 1,
+      "quote": "Product code: QK-1B",
+      "reason": "labelled on the page",
+      "confidence": "high"
+     },
+     "label": "Product code"
+    }
+   ],
+   "sds_identifiers": [],
+   "container": "Single",
+   "has_exposure_scenario": false,
+   "starting_page": null,
+   "format_type": "16-section",
+   "sections_found": 16,
+   "incomplete": false,
+   "several_sds": false,
+   "this_sds": null,
+   "other_sds": [],
+   "doubts": [],
+   "status": "Ready",
+   "review_reason": null
+  }
+ }
+]

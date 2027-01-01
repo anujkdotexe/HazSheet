@@ -1,0 +1,9 @@
+{
+  "description": "Cost settings of the agent. Low thinking and the language note are on; the others stay off until measured. reasoning_effort: null (the model's own default), low, medium or high; sent to the gemini profile only. first_text_max_chars: 0 is off; otherwise a file whose pages fit one get_pages call and this many characters gets its text with the task.",
+  "reasoning_effort": "low",
+  "language_form_note": true,
+  "submit_last_draft": false,
+  "submit_if_clean": false,
+  "short_replies": false,
+  "first_text_max_chars": 0
+}

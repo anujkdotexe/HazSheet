@@ -1,0 +1,17 @@
+{
+  "currency": "INR",
+  "inr_per_usd": 85.0,
+  "meter_correction": 1.2,
+  "source": "example values; check the provider price list before use",
+  "models": {
+    "sample-replay": {
+      "input_usd_per_1m": 0,
+      "output_usd_per_1m": 0
+    },
+    "gemini-3.8-flash": {
+      "input_usd_per_1m": 0.75,
+      "output_usd_per_1m": 3.75,
+      "output_includes_thinking": true
+    }
+  }
+}

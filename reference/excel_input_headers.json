@@ -1,0 +1,16 @@
+{
+  "description": "Case-insensitive header names skipped when reading the input Excel file list.",
+  "headers": [
+    "file",
+    "file name",
+    "filename",
+    "files",
+    "name",
+    "pdf",
+    "pdf file",
+    "pdf file name",
+    "pdf name",
+    "sds file",
+    "sds file name"
+  ]
+}
