@@ -274,5 +274,5 @@ def build_site() -> CloudSite:
         raise RuntimeError(f"Set these before starting: {', '.join(missing)}.")
     root = Path(tempfile.gettempdir()) / "hazsheet"
     # the only writable place; the monthly cap that holds is in Redis, this file is per instance
-    os.environ.setdefault("SDS_MONTHLY_LEDGER", str(root / "monthly_spend.jsonl"))
+    os.environ.setdefault("SDS_MONTHLY_LEDGER_PATH", str(root / "monthly_spend.jsonl"))
     return CloudSite(WorkspaceStore.postgres(url), public, root=root)

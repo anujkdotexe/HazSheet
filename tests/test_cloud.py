@@ -57,7 +57,7 @@ class CloudCase(unittest.TestCase):
         env = {
             "KV_REST_API_URL": "https://kv.example.org", "KV_REST_API_TOKEN": "made-up",
             "HAZSHEET_PUBLIC": "1", "HAZSHEET_PUBLIC_HOST": HOST,
-            "SDS_MONTHLY_LEDGER": str(self.folder / "ledger.jsonl"), "VERCEL": "1",
+            "SDS_MONTHLY_LEDGER_PATH": str(self.folder / "ledger.jsonl"), "VERCEL": "1",
         }
         for patcher in (
             mock.patch.dict(os.environ, env),
