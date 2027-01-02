@@ -381,11 +381,7 @@ export function RunProgressPage({ headingRef }: RunProgressPageProps) {
     return { done, active, queued, failed };
   }, [files]);
 
-  const firstReadyStatus = meta?.system_statuses.find((s) => s.tone === "ready")?.value;
   const resultsPath = `/runs/${encodeURIComponent(runId)}/results`;
-  const filteredResultsPath = firstReadyStatus
-    ? `${resultsPath}?status=${encodeURIComponent(firstReadyStatus)}`
-    : resultsPath;
 
   const fileColumns = useMemo<ReadonlyArray<TableColumn<RunFileProgress>>>(
     () => [
@@ -486,7 +482,7 @@ export function RunProgressPage({ headingRef }: RunProgressPageProps) {
               {currentStatus === "failed" ? "Retry failed" : "Resume run"}
             </Button>
           ) : null}
-          <LinkButton to={filteredResultsPath} variant="primary" inline>
+          <LinkButton to={resultsPath} variant="primary" inline>
             Open finished records
           </LinkButton>
         </FormActions>

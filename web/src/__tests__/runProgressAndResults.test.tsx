@@ -148,6 +148,10 @@ describe("Run progress and Results screens", () => {
       expect(screen.queryByText(/Connection lost, retrying/i)).toBeNull();
     });
 
+    // Finished records opens unfiltered, so a "Needs Review" file is not hidden
+    const recordsLink = screen.getByRole("link", { name: "Open finished records" });
+    expect(recordsLink.getAttribute("href")).toBe("/runs/run-100/results");
+
     // Stops polling after done
     const afterDone = getRunSpy.mock.calls.length;
     await act(async () => {
